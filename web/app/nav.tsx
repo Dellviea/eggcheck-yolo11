@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const MENU = [
   { href: "/", teks: "Beranda" },
   { href: "/tentang", teks: "Tentang" },
+  { href: "/evaluasi", teks: "Evaluasi" },
 ];
 
 export default function Nav() {

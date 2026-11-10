@@ -15,6 +15,10 @@
   --font-sans: var(--font-geist-sans);
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   background: var(--color-latar);
   color: var(--color-teks);

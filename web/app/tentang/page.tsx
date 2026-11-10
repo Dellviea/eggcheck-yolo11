@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Tentang | EggCheck" };
 
 const LANGKAH = [
   { judul: "Foto tray", isi: "Foto satu tray dari atas, atau pilih foto yang sudah ada di galeri." },
-  { judul: "Deteksi", isi: "Setiap telur ditandai dan dikelompokkan jadi normal, retak, atau kotor. Semuanya jalan di browser." },
+  { judul: "Deteksi", isi: "Telur ditandai dan dikelompokkan jadi normal, retak, atau kotor, langsung di browser." },
   { judul: "Lihat hasil", isi: "Jumlah telur, persentase yang layak, dan jumlah yang bermasalah langsung tampil." },
 ];
 
@@ -32,7 +32,7 @@ const kartu = { border: "1px solid #D3DFEC" };
 
 export default function Tentang() {
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-6 md:py-10">
+    <main className="mx-auto w-full max-w-6xl px-4 py-4 md:py-6">
       <header className="mb-8 flex items-start justify-between gap-4">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">EggCheck</h1>
@@ -46,7 +46,7 @@ export default function Tentang() {
         <ol className="grid gap-3 sm:grid-cols-3">
           {LANGKAH.map((l, i) => (
             <li key={l.judul} className="rounded-2xl bg-kartu p-4" style={kartu}>
-              <p className="flex items-center gap-2 font-medium">
+              <p className="flex items-center gap-2 font-medium" style={{ minHeight: 24 }}>
                 <span
                   className="inline-flex items-center justify-center rounded-full text-sm"
                   style={{ width: 24, height: 24, background: "#B9CCE0", color: "#24313F" }}
@@ -55,7 +55,7 @@ export default function Tentang() {
                 </span>
                 {l.judul}
               </p>
-              <p className="mt-1 text-sm text-teks2">{l.isi}</p>
+              <p className="mt-2 text-sm text-teks2">{l.isi}</p>
             </li>
           ))}
         </ol>
@@ -69,11 +69,11 @@ export default function Tentang() {
         <ul className="grid gap-3 sm:grid-cols-3">
           {KELAS.map((k) => (
             <li key={k.nama} className="rounded-2xl bg-kartu p-4" style={kartu}>
-              <p className="flex items-center gap-2 font-medium">
+              <p className="flex items-center gap-2 font-medium" style={{ minHeight: 24 }}>
                 <span className="rounded-sm" style={{ width: 14, height: 14, background: k.warna }} />
                 {k.nama}
               </p>
-              <p className="mt-1 text-sm text-teks2">{k.isi}</p>
+              <p className="mt-2 text-sm text-teks2">{k.isi}</p>
             </li>
           ))}
         </ul>
