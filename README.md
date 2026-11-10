@@ -1,7 +1,10 @@
 # EggCheck
 
-Web app untuk ngecek telur satu tray sekaligus. Foto pakai HP, nanti kelihatan berapa telur yang normal, retak, dan kotor.
-Dibuat untuk tugas akhir Computer Vision.
+Cek kualitas satu tray telur cukup dengan satu foto. Deteksi telur normal, retak, dan kotor langsung di browser.
+
+**EggCheck** membantu peternak dan pedagang telur mengecek satu tray sekaligus, cukup dari satu foto HP. Setiap telur ditandai otomatis sebagai **normal**, **retak**, atau **kotor**, lengkap dengan jumlah dan persentase telur yang layak jual. Deteksinya memakai YOLO11 dan berjalan langsung di browser, tanpa perlu install aplikasi atau server.
+
+Dibuat sebagai final project mata kuliah Computer Vision.
 
 ## Struktur
 
