@@ -146,7 +146,11 @@ export default function Tray() {
           </div>
 
           <div>
-            <label className="inline-flex cursor-pointer items-center rounded-full bg-aksi px-8 py-3 font-medium text-white transition-colors hover:bg-aksi-gelap has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teks2">
+            <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-aksi px-8 py-3.5 font-medium text-white shadow-sm transition-colors hover:bg-aksi-gelap has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teks2 has-[:focus-visible]:ring-offset-2">
+              <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <path d="M4 8h3l1.5-2h7L17 8h3v11H4z" strokeLinejoin="round" />
+                <circle cx="12" cy="13" r="3.5" />
+              </svg>
               Foto tray
               <input
                 type="file"
@@ -158,12 +162,14 @@ export default function Tray() {
                 }}
               />
             </label>
-            <p className="mt-2 hidden text-sm text-teks2 md:block">atau tarik foto ke area di sebelah kiri</p>
+            <p className="mt-2 hidden text-center text-xs text-teks2 md:block">atau tarik foto ke area di sebelah kiri</p>
           </div>
 
           <div className="rounded-2xl bg-kartu p-4">
             <div className="flex items-center justify-between text-sm">
-              <label htmlFor="conf">Confidence</label>
+              <label htmlFor="conf" className="font-medium">
+                Confidence
+              </label>
               <span className="tabular-nums text-teks2">{conf.toFixed(2)}</span>
             </div>
             <input
@@ -174,8 +180,12 @@ export default function Tray() {
               step="0.05"
               value={conf}
               onChange={(e) => setConf(Number(e.target.value))}
-              className="mt-3 w-full accent-teks2"
+              className="mt-3 w-full accent-aksi"
             />
+            <div className="mt-1 flex justify-between text-[11px] text-teks2">
+              <span>longgar</span>
+              <span>ketat</span>
+            </div>
           </div>
 
           {error && (
