@@ -1,0 +1,25 @@
+# python / training
+__pycache__/
+*.pyc
+.venv/
+training/data/
+training/runs/
+*.pt
+.env
+
+# web
+node_modules/
+.next/
+out/
+.vercel/
+
+# os
+.DS_Store
+Thumbs.db
+
+# lokal, tidak ikut repo
+AGENTS.md
+CLAUDE.md
+docs/
+.claude/
+.claude-flow/

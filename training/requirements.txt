@@ -1,0 +1,9 @@
+ultralytics>=8.3
+roboflow
+imagehash
+pandas
+pyyaml
+pillow
+opencv-python
+matplotlib
+onnx
