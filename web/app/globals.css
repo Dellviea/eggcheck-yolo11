@@ -4,14 +4,9 @@
   --color-latar: #f8fafc;
   --color-kartu: #eaf0f6;
   --color-garis: #d3dfec;
-  --color-tombol: #b9cce0;
   --color-teks: #2d3a48;
-  --color-aksi: #4a6a8e;
-  --color-aksi-gelap: #3f5c7c;
   --color-teks2: #55667a;
-  --color-normal: #5e9e57;
   --color-retak: #e0676a;
-  --color-kotor: #e3a33b;
   --font-sans: var(--font-geist-sans);
 }
 
@@ -46,4 +41,57 @@ body {
 .nav-tab[aria-current="page"] {
   background: #d3dfec;
   color: #2d3a48;
+}
+
+.judul-bagian {
+  border-left: 3px solid #b9cce0;
+  padding-left: 10px;
+}
+
+.kepala-tabel {
+  background: #d3dfec;
+  color: #2d3a48;
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #d3dfec;
+  border-top-color: #55667a;
+  border-radius: 50%;
+  animation: putar 0.8s linear infinite;
+}
+
+.lapisan-proses {
+  background: rgba(248, 250, 252, 0.75);
+  color: #2d3a48;
+}
+
+.berkedip {
+  animation: kedip 1.4s ease-in-out infinite;
+}
+
+.tombol-foto[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@keyframes putar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes kedip {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner,
+  .berkedip {
+    animation-duration: 3s;
+  }
 }

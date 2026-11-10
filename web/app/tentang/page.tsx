@@ -42,7 +42,7 @@ export default function Tentang() {
       </header>
 
       <section className="mb-8">
-        <h2 className="mb-3 text-lg font-semibold">Cara kerja</h2>
+        <h2 className="judul-bagian mb-3 text-lg font-semibold">Cara kerja</h2>
         <ol className="grid gap-3 sm:grid-cols-3">
           {LANGKAH.map((l, i) => (
             <li key={l.judul} className="rounded-2xl bg-kartu p-4" style={kartu}>
@@ -65,7 +65,7 @@ export default function Tentang() {
       </section>
 
       <section className="mb-8">
-        <h2 className="mb-3 text-lg font-semibold">Tiga kelas</h2>
+        <h2 className="judul-bagian mb-3 text-lg font-semibold">Tiga kelas</h2>
         <ul className="grid gap-3 sm:grid-cols-3">
           {KELAS.map((k) => (
             <li key={k.nama} className="rounded-2xl bg-kartu p-4" style={kartu}>
@@ -82,7 +82,7 @@ export default function Tentang() {
 
       <div className="grid gap-8 sm:grid-cols-2">
         <section>
-          <h2 className="mb-3 text-lg font-semibold">Tips foto</h2>
+          <h2 className="judul-bagian mb-3 text-lg font-semibold">Tips foto</h2>
           <ul className="list-disc space-y-2 pl-5 text-sm text-teks">
             {TIPS.map((t) => (
               <li key={t}>{t}</li>
@@ -91,7 +91,7 @@ export default function Tentang() {
         </section>
 
         <section>
-          <h2 className="mb-3 text-lg font-semibold">Yang perlu diingat</h2>
+          <h2 className="judul-bagian mb-3 text-lg font-semibold">Yang perlu diingat</h2>
           <ul className="list-disc space-y-2 pl-5 text-sm text-teks">
             {BATASAN.map((b) => (
               <li key={b}>{b}</li>

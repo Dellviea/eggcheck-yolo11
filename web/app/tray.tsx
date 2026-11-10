@@ -17,7 +17,12 @@ type KunciError = keyof typeof PESAN_ERROR;
 const NAMA_KELAS: Kelas[] = ["normal", "retak", "kotor"];
 
 export default function Tray() {
-  const errorAwal = useSearchParams().get("error");
+  const params = useSearchParams();
+  const errorAwal = params.get("error");
+  // pratinjau: ?status=memuat / memproses
+  const memuatModel = params.get("status") === "memuat";
+  const memproses = params.get("status") === "memproses";
+  const sibuk = memuatModel || memproses;
   const [foto, setFoto] = useState<string | null>(null);
   const [ukuran, setUkuran] = useState(KANVAS);
   const [conf, setConf] = useState(0.25);
@@ -26,12 +31,12 @@ export default function Tray() {
   );
   const [tarik, setTarik] = useState(false);
 
-  const kotak = DATA_CONTOH.filter((k) => k.conf >= conf);
+  const kotak = memproses ? [] : DATA_CONTOH.filter((k) => k.conf >= conf);
   const jumlah = (kelas: Kelas) => kotak.filter((k) => k.kelas === kelas).length;
   const total = kotak.length;
   const layak = total ? Math.round((jumlah("normal") / total) * 100) : 0;
 
-  // kotak contoh dihitung di kanvas 480x300, diskalakan ke ukuran foto
+  // kotak contoh dihitung di kanvas 480x300
   const sx = ukuran.w / KANVAS.w;
   const sy = ukuran.h / KANVAS.h;
 
@@ -62,6 +67,12 @@ export default function Tray() {
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">EggCheck</h1>
           <p className="mt-1 text-teks2">Foto satu tray, lihat hasilnya</p>
+          {memuatModel && (
+            <p role="status" className="mt-1 flex items-center gap-2 text-xs text-teks2">
+              <span className="spinner" aria-hidden="true" />
+              Memuat model…
+            </p>
+          )}
         </div>
         <Nav />
       </header>
@@ -79,7 +90,7 @@ export default function Tray() {
               setTarik(false);
               pilihFile(e.dataTransfer.files[0]);
             }}
-            className={`min-h-40 flex-1 overflow-hidden rounded-3xl border ${
+            className={`relative min-h-40 flex-1 overflow-hidden rounded-3xl border ${
               foto ? "bg-kartu" : "bg-garis"
             } ${
               tarik ? "border-teks2" : "border-garis"
@@ -123,6 +134,12 @@ export default function Tray() {
                 />
               ))}
             </svg>
+            {memproses && (
+              <div role="status" className="lapisan-proses absolute inset-0 flex items-center justify-center gap-2 text-sm">
+                <span className="spinner" aria-hidden="true" />
+                Mendeteksi telur…
+              </div>
+            )}
           </div>
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm text-teks2">
@@ -140,27 +157,29 @@ export default function Tray() {
 
         <section className="space-y-3 md:space-y-5 md:overflow-y-auto">
           <div className="grid grid-cols-3 gap-3">
-            <Kartu label="Total" angka={total} ket="telur" />
-            <Kartu label="Layak" angka={`${layak}%`} ket={`${jumlah("normal")} normal`} />
+            <Kartu label="Total" angka={total} ket="telur" tunggu={sibuk} />
+            <Kartu label="Layak" angka={`${layak}%`} ket={`${jumlah("normal")} normal`} tunggu={sibuk} />
             <Kartu
               label="Masalah"
               angka={jumlah("retak") + jumlah("kotor")}
               ket={`${jumlah("retak")} retak · ${jumlah("kotor")} kotor`}
               bg="#FBEAEA"
               warnaAngka="#B33A3A"
+              tunggu={sibuk}
             />
           </div>
 
           <div>
-            <label className="tombol-foto flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-8 py-3.5 font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teks2">
+            <label aria-disabled={sibuk} className="tombol-foto flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-8 py-3.5 font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teks2">
               <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                 <path d="M4 8h3l1.5-2h7L17 8h3v11H4z" strokeLinejoin="round" />
                 <circle cx="12" cy="13" r="3.5" />
               </svg>
-              Foto tray
+              {memproses ? "Memproses…" : "Foto tray"}
               <input
                 type="file"
                 accept="image/*"
+                disabled={sibuk}
                 className="sr-only"
                 onChange={(e) => {
                   pilihFile(e.target.files?.[0]);
@@ -185,6 +204,7 @@ export default function Tray() {
               max="0.95"
               step="0.05"
               value={conf}
+              disabled={memproses}
               onChange={(e) => setConf(Number(e.target.value))}
               className="mt-3 w-full"
               style={{ accentColor: "#2D3A48" }}
@@ -212,12 +232,14 @@ function Kartu({
   ket,
   bg,
   warnaAngka,
+  tunggu,
 }: {
   label: string;
   angka: number | string;
   ket: string;
   bg?: string;
   warnaAngka?: string;
+  tunggu?: boolean;
 }) {
   return (
     <div
@@ -225,10 +247,13 @@ function Kartu({
       style={{ border: "1px solid #D3DFEC", ...(bg && { background: bg }) }}
     >
       <p className="text-sm text-teks2">{label}</p>
-      <p className="mt-1 text-3xl font-semibold tabular-nums" style={warnaAngka ? { color: warnaAngka } : undefined}>
-        {angka}
+      <p
+        className={`mt-1 text-3xl font-semibold tabular-nums ${tunggu ? "berkedip" : ""}`}
+        style={warnaAngka ? { color: warnaAngka } : undefined}
+      >
+        {tunggu ? "–" : angka}
       </p>
-      <p className="mt-1 text-xs text-teks2">{ket}</p>
+      <p className="mt-1 text-xs text-teks2">{tunggu ? " " : ket}</p>
     </div>
   );
 }

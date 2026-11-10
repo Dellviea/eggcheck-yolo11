@@ -1,4 +1,4 @@
-// angka dari hasil/reports (test publik, 314 gambar)
+// dari hasil/reports, test publik 314 gambar
 export const RINGKASAN = [
   { label: "mAP50", nilai: 0.973 },
   { label: "mAP50-95", nilai: 0.956 },
@@ -21,7 +21,7 @@ export const HITUNG = {
   ],
   tepat: 255,
   foto: 314,
-  // foto berisi lebih dari satu telur, dan foto dengan 10 telur ke atas
+  // foto >1 telur dan foto >=10 telur
   banyak: { tepat: 57, foto: 97 },
   padat: { tepat: 14, foto: 37 },
 };

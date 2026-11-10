@@ -15,7 +15,7 @@ export const UKURAN_KOTAK = { w: 40, h: 48 };
 const RETAK = [4, 13, 21];
 const KOTOR = [8, 17, 26, 29];
 
-// grid 6 x 5 telur di kanvas 480 x 300
+// grid 6 x 5 di kanvas 480 x 300
 export const DATA_CONTOH: Kotak[] = Array.from({ length: 30 }, (_, i) => ({
   id: i,
   kelas: RETAK.includes(i) ? "retak" : KOTOR.includes(i) ? "kotor" : "normal",

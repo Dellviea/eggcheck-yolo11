@@ -50,10 +50,10 @@ export default function Dataset() {
       </header>
 
       <section className="mb-8">
-        <h2 className="mb-3 text-lg font-semibold">Sumber dan lisensi</h2>
+        <h2 className="judul-bagian mb-3 text-lg font-semibold">Sumber dan lisensi</h2>
         <div className="overflow-x-auto rounded-2xl bg-kartu" style={kartu}>
           <table className="w-full text-left text-sm">
-            <thead className="text-teks2">
+            <thead className="kepala-tabel">
               <tr>
                 <th className="px-4 py-3 font-medium">Dataset</th>
                 <th className="px-4 py-3 text-center font-medium">Gambar</th>
@@ -84,7 +84,7 @@ export default function Dataset() {
       </section>
 
       <section className="mb-8">
-        <h2 className="mb-3 text-lg font-semibold">Pemetaan kelas</h2>
+        <h2 className="judul-bagian mb-3 text-lg font-semibold">Pemetaan kelas</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {PEMETAAN.map((p) => (
             <div key={p.dataset} className="rounded-2xl bg-kartu p-4" style={kartu}>
@@ -103,7 +103,7 @@ export default function Dataset() {
       </section>
 
       <section className="mb-8">
-        <h2 className="mb-3 text-lg font-semibold">Pembersihan</h2>
+        <h2 className="judul-bagian mb-3 text-lg font-semibold">Pembersihan</h2>
         <ul className="max-w-prose list-disc space-y-2 pl-5 text-sm text-teks">
           <li>Data awal 8.336 gambar (4.498 dari egg-egg dan 3.838 dari Egg).</li>
           <li>477 gambar dibuang karena tidak punya kelas yang dipakai.</li>
@@ -117,7 +117,7 @@ export default function Dataset() {
         <p className="mb-2 mt-5 text-sm font-medium">Hasil setelah dibersihkan</p>
         <div className="overflow-x-auto rounded-2xl bg-kartu" style={kartu}>
           <table className="w-full text-left text-sm">
-            <thead className="text-teks2">
+            <thead className="kepala-tabel">
               <tr>
                 <th className="px-4 py-3 font-medium">Bagian</th>
                 <th className="px-4 py-3 text-center font-medium">Gambar</th>
@@ -150,7 +150,7 @@ export default function Dataset() {
       </section>
 
       <section className="mb-8">
-        <h2 className="mb-3 text-lg font-semibold">Temuan pada label</h2>
+        <h2 className="judul-bagian mb-3 text-lg font-semibold">Temuan pada label</h2>
         <ul className="max-w-prose list-disc space-y-2 pl-5 text-sm text-teks">
           <li>Kelas retak bercampur dengan cangkang pecah, terutama di foto egg6_damaged. Karena itu, di model ini retak berarti rusak (retak atau pecah).</li>
           <li>Ada beberapa label kotor yang keliru, misalnya egg6_dirty-33.</li>
@@ -159,7 +159,7 @@ export default function Dataset() {
       </section>
 
       <section>
-        <h2 className="mb-3 text-lg font-semibold">Foto sendiri</h2>
+        <h2 className="judul-bagian mb-3 text-lg font-semibold">Foto sendiri</h2>
         <p className="max-w-prose text-sm text-teks">
           Tim juga mengumpulkan foto tray sendiri dengan kamera HP, dengan variasi cahaya, sudut, jenis tray, dan warna
           telur. Foto ini dipakai sebagai data test dan aturan pelabelannya akan ditulis di sini. Bagian ini masih

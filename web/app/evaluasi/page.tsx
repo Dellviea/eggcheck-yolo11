@@ -21,7 +21,7 @@ export default function Evaluasi() {
       </header>
 
       <section className="mb-8">
-        <h2 className="mb-3 text-lg font-semibold">Ringkasan</h2>
+        <h2 className="judul-bagian mb-3 text-lg font-semibold">Ringkasan</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {RINGKASAN.map((r) => (
             <div key={r.label} className="rounded-2xl bg-kartu p-4" style={kartu}>
@@ -36,10 +36,10 @@ export default function Evaluasi() {
       </section>
 
       <section className="mb-8">
-        <h2 className="mb-3 text-lg font-semibold">Per kelas</h2>
+        <h2 className="judul-bagian mb-3 text-lg font-semibold">Per kelas</h2>
         <div className="overflow-x-auto rounded-2xl bg-kartu" style={kartu}>
           <table className="w-full text-left text-sm">
-            <thead className="text-teks2">
+            <thead className="kepala-tabel">
               <tr>
                 <th className="px-4 py-3 font-medium">Kelas</th>
                 <th className="px-4 py-3 text-center font-medium">Precision</th>
@@ -72,7 +72,7 @@ export default function Evaluasi() {
       </section>
 
       <section className="mb-8">
-        <h2 className="mb-3 text-lg font-semibold">Akurasi hitung</h2>
+        <h2 className="judul-bagian mb-3 text-lg font-semibold">Akurasi hitung</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-2xl bg-kartu p-4" style={kartu}>
             <p className="text-sm text-teks2">Rata-rata meleset</p>
@@ -93,7 +93,7 @@ export default function Evaluasi() {
       </section>
 
       <section className="mb-8">
-        <h2 className="mb-3 text-lg font-semibold">Catatan</h2>
+        <h2 className="judul-bagian mb-3 text-lg font-semibold">Catatan</h2>
         <ul className="list-disc space-y-2 pl-5 text-sm text-teks max-w-prose">
           <li>
             Data test berasal dari dataset publik dan kebanyakan berisi satu telur per foto, jadi di foto tray yang
@@ -109,7 +109,7 @@ export default function Evaluasi() {
       </section>
 
       <section className="mb-8">
-        <h2 className="mb-3 text-lg font-semibold">Grafik</h2>
+        <h2 className="judul-bagian mb-3 text-lg font-semibold">Grafik</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <figure className="rounded-2xl bg-kartu p-3" style={kartu}>
             <div className="relative rounded-lg bg-white" style={{ aspectRatio: "4 / 3" }}>
