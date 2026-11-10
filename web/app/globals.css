@@ -8,7 +8,7 @@
   --color-teks: #2d3a48;
   --color-aksi: #4a6a8e;
   --color-aksi-gelap: #3f5c7c;
-  --color-teks2: #56677a;
+  --color-teks2: #55667a;
   --color-normal: #5e9e57;
   --color-retak: #e0676a;
   --color-kotor: #e3a33b;
@@ -32,4 +32,18 @@ body {
 
 .tombol-foto:hover {
   background: #a7bed6;
+}
+
+.nav-tab {
+  color: #55667a;
+  transition: background-color 0.15s;
+}
+
+.nav-tab:hover {
+  background: #eaf0f6;
+}
+
+.nav-tab[aria-current="page"] {
+  background: #d3dfec;
+  color: #2d3a48;
 }

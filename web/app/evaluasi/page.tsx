@@ -12,7 +12,7 @@ export default function Evaluasi() {
   const total = HITUNG.mae[3];
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-4 md:py-6">
-      <header className="mb-8 flex items-start justify-between gap-4">
+      <header className="mb-8 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">EggCheck</h1>
           <p className="mt-1 text-teks2">Seberapa akurat modelnya</p>
@@ -26,7 +26,7 @@ export default function Evaluasi() {
           {RINGKASAN.map((r) => (
             <div key={r.label} className="rounded-2xl bg-kartu p-4" style={kartu}>
               <p className="text-sm text-teks2">{r.label}</p>
-              <p className="mt-1 text-2xl font-semibold tabular-nums">{persen(r.nilai)}</p>
+              <p className="mt-1 text-3xl font-semibold tabular-nums">{persen(r.nilai)}</p>
             </div>
           ))}
         </div>
@@ -94,7 +94,7 @@ export default function Evaluasi() {
 
       <section className="mb-8">
         <h2 className="mb-3 text-lg font-semibold">Catatan</h2>
-        <ul className="list-disc space-y-2 pl-5 text-sm text-teks2">
+        <ul className="list-disc space-y-2 pl-5 text-sm text-teks max-w-prose">
           <li>
             Data test berasal dari dataset publik dan kebanyakan berisi satu telur per foto, jadi di foto tray yang
             padat akurasinya bisa lebih rendah.

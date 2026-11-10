@@ -33,7 +33,7 @@ const kartu = { border: "1px solid #D3DFEC" };
 export default function Tentang() {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-4 md:py-6">
-      <header className="mb-8 flex items-start justify-between gap-4">
+      <header className="mb-8 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">EggCheck</h1>
           <p className="mt-1 text-teks2">Cara kerja, tips foto, dan hal yang perlu diingat</p>
@@ -83,7 +83,7 @@ export default function Tentang() {
       <div className="grid gap-8 sm:grid-cols-2">
         <section>
           <h2 className="mb-3 text-lg font-semibold">Tips foto</h2>
-          <ul className="list-disc space-y-2 pl-5 text-sm text-teks2">
+          <ul className="list-disc space-y-2 pl-5 text-sm text-teks">
             {TIPS.map((t) => (
               <li key={t}>{t}</li>
             ))}
@@ -92,7 +92,7 @@ export default function Tentang() {
 
         <section>
           <h2 className="mb-3 text-lg font-semibold">Yang perlu diingat</h2>
-          <ul className="list-disc space-y-2 pl-5 text-sm text-teks2">
+          <ul className="list-disc space-y-2 pl-5 text-sm text-teks">
             {BATASAN.map((b) => (
               <li key={b}>{b}</li>
             ))}

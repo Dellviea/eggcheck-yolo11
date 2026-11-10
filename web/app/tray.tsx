@@ -58,7 +58,7 @@ export default function Tray() {
 
   return (
     <main className="mx-auto flex h-dvh w-full max-w-6xl flex-col px-4 py-4 md:py-6">
-      <header className="mb-3 flex items-start justify-between gap-4 md:mb-4">
+      <header className="mb-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2 md:mb-4">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">EggCheck</h1>
           <p className="mt-1 text-teks2">Foto satu tray, lihat hasilnya</p>
@@ -221,16 +221,14 @@ function Kartu({
 }) {
   return (
     <div
-      className="rounded-2xl bg-kartu p-3 sm:p-4"
+      className="rounded-2xl bg-kartu p-4"
       style={{ border: "1px solid #D3DFEC", ...(bg && { background: bg }) }}
     >
       <p className="text-sm text-teks2">{label}</p>
       <p className="mt-1 text-3xl font-semibold tabular-nums" style={warnaAngka ? { color: warnaAngka } : undefined}>
         {angka}
       </p>
-      <p className="mt-1 text-xs" style={{ color: "#55667A" }}>
-        {ket}
-      </p>
+      <p className="mt-1 text-xs text-teks2">{ket}</p>
     </div>
   );
 }
