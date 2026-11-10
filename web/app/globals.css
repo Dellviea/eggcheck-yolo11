@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-latar: #f8fafc;
+  --color-kartu: #eaf0f6;
+  --color-garis: #d3dfec;
+  --color-tombol: #b9cce0;
+  --color-teks: #2d3a48;
+  --color-teks2: #6a7a8c;
+  --color-normal: #5e9e57;
+  --color-retak: #e0676a;
+  --color-kotor: #e3a33b;
+  --font-sans: var(--font-geist-sans);
+}
+
+body {
+  background: var(--color-latar);
+  color: var(--color-teks);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
