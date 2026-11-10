@@ -31,7 +31,7 @@ export default function Evaluasi() {
           ))}
         </div>
         <p className="mt-3 text-sm text-teks2">
-          Diuji pada {HITUNG.foto} foto yang tidak dipakai saat training.
+          Diuji pada {HITUNG.foto} foto test dari dataset publik, tidak dipakai saat training.
         </p>
       </section>
 
@@ -99,7 +99,12 @@ export default function Evaluasi() {
             Data test berasal dari dataset publik dan kebanyakan berisi satu telur per foto, jadi di foto tray yang
             padat akurasinya bisa lebih rendah.
           </li>
-          <li>Kesalahan paling sering: telur retak dan kotor tertukar, dan telur terlewat di tray yang penuh.</li>
+          <li>Kesalahan paling sering: model menghitung telur berlebih di tray yang padat. Retak dan kotor jarang tertukar.</li>
+          <li>
+            Di foto berisi lebih dari satu telur, hitungan tepat {persen(HITUNG.banyak.tepat / HITUNG.banyak.foto)} (
+            {HITUNG.banyak.tepat} dari {HITUNG.banyak.foto} foto). Di foto dengan 10 telur ke atas,{" "}
+            {persen(HITUNG.padat.tepat / HITUNG.padat.foto)} ({HITUNG.padat.tepat} dari {HITUNG.padat.foto} foto).
+          </li>
         </ul>
       </section>
 
@@ -107,23 +112,27 @@ export default function Evaluasi() {
         <h2 className="mb-3 text-lg font-semibold">Grafik</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <figure className="rounded-2xl bg-kartu p-3" style={kartu}>
-            <Image
-              src="/evaluasi/confusion_matrix_normalized.png"
-              alt="Confusion matrix ternormalisasi"
-              width={3000}
-              height={2250}
-              className="h-auto w-full rounded-lg"
-            />
-            <figcaption className="mt-2 text-xs text-teks2">Confusion matrix: telur mana yang tertukar kelasnya.</figcaption>
+            <div className="relative rounded-lg bg-white" style={{ aspectRatio: "4 / 3" }}>
+              <Image
+                src="/evaluasi/confusion_matrix_normalized.png"
+                alt="Confusion matrix ternormalisasi"
+                fill
+                sizes="(min-width: 640px) 50vw, 100vw"
+                className="object-contain"
+              />
+            </div>
+            <figcaption className="mt-2 text-xs text-teks2">Confusion matrix. Baris = prediksi model, kolom = label asli. Kolom background berarti kotak berlebih yang tidak ada telurnya.</figcaption>
           </figure>
           <figure className="rounded-2xl bg-kartu p-3" style={kartu}>
-            <Image
-              src="/evaluasi/BoxPR_curve.png"
-              alt="Kurva precision-recall"
-              width={2250}
-              height={1500}
-              className="h-auto w-full rounded-lg"
-            />
+            <div className="relative rounded-lg bg-white" style={{ aspectRatio: "4 / 3" }}>
+              <Image
+                src="/evaluasi/BoxPR_curve.png"
+                alt="Kurva precision-recall"
+                fill
+                sizes="(min-width: 640px) 50vw, 100vw"
+                className="object-contain"
+              />
+            </div>
             <figcaption className="mt-2 text-xs text-teks2">Kurva precision dan recall tiap kelas.</figcaption>
           </figure>
         </div>

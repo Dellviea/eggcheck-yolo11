@@ -21,6 +21,9 @@ export const HITUNG = {
   ],
   tepat: 255,
   foto: 314,
+  // foto berisi lebih dari satu telur, dan foto dengan 10 telur ke atas
+  banyak: { tepat: 57, foto: 97 },
+  padat: { tepat: 14, foto: 37 },
 };
 
 export const persen = (x: number) => (x * 100).toFixed(1).replace(".", ",") + "%";
