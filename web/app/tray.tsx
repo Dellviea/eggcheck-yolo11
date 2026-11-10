@@ -1,7 +1,8 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { DATA_CONTOH, UKURAN_KOTAK, WARNA, type Kelas } from "./contoh";
+import { DATA_CONTOH, KANVAS, UKURAN_KOTAK, WARNA, type Kelas } from "./contoh";
 
 const PESAN_ERROR = {
   bukan_gambar: "File yang dipilih bukan gambar. Pilih foto JPG atau PNG.",
@@ -14,8 +15,10 @@ type KunciError = keyof typeof PESAN_ERROR;
 
 const NAMA_KELAS: Kelas[] = ["normal", "retak", "kotor"];
 
-export default function Tray({ errorAwal }: { errorAwal?: string }) {
+export default function Tray() {
+  const errorAwal = useSearchParams().get("error");
   const [foto, setFoto] = useState<string | null>(null);
+  const [ukuran, setUkuran] = useState(KANVAS);
   const [conf, setConf] = useState(0.25);
   const [error, setError] = useState<KunciError | null>(
     errorAwal && errorAwal in PESAN_ERROR ? (errorAwal as KunciError) : null,
@@ -27,26 +30,40 @@ export default function Tray({ errorAwal }: { errorAwal?: string }) {
   const total = kotak.length;
   const layak = total ? Math.round((jumlah("normal") / total) * 100) : 0;
 
+  // kotak contoh dihitung di kanvas 480x300, diskalakan ke ukuran foto
+  const sx = ukuran.w / KANVAS.w;
+  const sy = ukuran.h / KANVAS.h;
+
   function pilihFile(file?: File) {
     if (!file) return;
     if (!file.type.startsWith("image/")) {
       setError("bukan_gambar");
       return;
     }
-    setError(null);
-    if (foto) URL.revokeObjectURL(foto);
-    setFoto(URL.createObjectURL(file));
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      if (foto) URL.revokeObjectURL(foto);
+      setError(null);
+      setUkuran({ w: img.naturalWidth, h: img.naturalHeight });
+      setFoto(url);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      setError("bukan_gambar");
+    };
+    img.src = url;
   }
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-8 md:py-12">
-      <header className="mb-6 md:mb-8">
+    <main className="mx-auto flex h-dvh w-full max-w-6xl flex-col px-4 py-4 md:py-6">
+      <header className="mb-3 md:mb-4">
         <h1 className="text-3xl font-semibold tracking-tight">EggCheck</h1>
         <p className="mt-1 text-teks2">Foto satu tray, lihat hasilnya</p>
       </header>
 
-      <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-8">
-        <section>
+      <div className="flex min-h-0 flex-1 flex-col gap-3 md:grid md:grid-cols-[3fr_2fr] md:grid-rows-[minmax(0,1fr)] md:gap-8">
+        <section className="flex min-h-0 flex-1 flex-col">
           <div
             onDragOver={(e) => {
               e.preventDefault();
@@ -58,23 +75,30 @@ export default function Tray({ errorAwal }: { errorAwal?: string }) {
               setTarik(false);
               pilihFile(e.dataTransfer.files[0]);
             }}
-            className={`relative aspect-[4/3] overflow-hidden rounded-3xl border bg-kartu ${
+            className={`min-h-40 flex-1 overflow-hidden rounded-3xl border ${
+              foto ? "bg-kartu" : "bg-garis"
+            } ${
               tarik ? "border-teks2" : "border-garis"
             }`}
           >
-            <svg viewBox="0 0 400 300" className="h-full w-full" role="img" aria-label="Foto tray dengan kotak deteksi">
+            <svg
+              viewBox={`0 0 ${ukuran.w} ${ukuran.h}`}
+              className="h-full w-full"
+              role="img"
+              aria-label="Foto tray dengan kotak deteksi"
+            >
               {foto ? (
-                <image href={foto} width="400" height="300" preserveAspectRatio="xMidYMid slice" />
+                <image href={foto} width={ukuran.w} height={ukuran.h} />
               ) : (
                 <>
-                  <rect width="400" height="300" fill="#d3dfec" />
+                  <rect width={ukuran.w} height={ukuran.h} fill="#d3dfec" />
                   {DATA_CONTOH.map((k) => (
                     <ellipse
                       key={k.id}
                       cx={k.cx}
                       cy={k.cy}
-                      rx="18"
-                      ry="23"
+                      rx="16"
+                      ry="20"
                       fill={k.kelas === "kotor" ? "#bfa27f" : "#f4ebdd"}
                     />
                   ))}
@@ -83,10 +107,10 @@ export default function Tray({ errorAwal }: { errorAwal?: string }) {
               {kotak.map((k) => (
                 <rect
                   key={k.id}
-                  x={k.cx - UKURAN_KOTAK.w / 2}
-                  y={k.cy - UKURAN_KOTAK.h / 2}
-                  width={UKURAN_KOTAK.w}
-                  height={UKURAN_KOTAK.h}
+                  x={foto ? (k.cx - UKURAN_KOTAK.w / 2) * sx : k.cx - UKURAN_KOTAK.w / 2}
+                  y={foto ? (k.cy - UKURAN_KOTAK.h / 2) * sy : k.cy - UKURAN_KOTAK.h / 2}
+                  width={foto ? UKURAN_KOTAK.w * sx : UKURAN_KOTAK.w}
+                  height={foto ? UKURAN_KOTAK.h * sy : UKURAN_KOTAK.h}
                   rx="6"
                   fill="none"
                   stroke={WARNA[k.kelas]}
@@ -95,22 +119,22 @@ export default function Tray({ errorAwal }: { errorAwal?: string }) {
                 />
               ))}
             </svg>
-            <span className="absolute left-3 top-3 rounded-full bg-latar/90 px-3 py-1 text-xs text-teks2">
-              Data contoh, deteksi belum aktif
-            </span>
           </div>
 
-          <ul className="mt-3 flex gap-4 text-sm text-teks2">
-            {NAMA_KELAS.map((kelas) => (
-              <li key={kelas} className="flex items-center gap-1.5">
-                <span className="size-3 rounded-sm" style={{ background: WARNA[kelas] }} />
-                {kelas}
-              </li>
-            ))}
-          </ul>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm text-teks2">
+            <ul className="flex gap-4">
+              {NAMA_KELAS.map((kelas) => (
+                <li key={kelas} className="flex items-center gap-1.5">
+                  <span className="size-3 rounded-sm" style={{ background: WARNA[kelas] }} />
+                  {kelas}
+                </li>
+              ))}
+            </ul>
+            <span className="text-xs">Data contoh, deteksi belum aktif</span>
+          </div>
         </section>
 
-        <section className="space-y-5">
+        <section className="space-y-3 md:space-y-5 md:overflow-y-auto">
           <div className="grid grid-cols-3 gap-3">
             <Kartu label="Total" angka={total} ket="telur" />
             <Kartu label="Layak" angka={`${layak}%`} ket={`${jumlah("normal")} normal`} />
@@ -122,7 +146,7 @@ export default function Tray({ errorAwal }: { errorAwal?: string }) {
           </div>
 
           <div>
-            <label className="inline-flex cursor-pointer items-center rounded-full bg-tombol px-8 py-3 font-medium text-[#24313f] transition-colors hover:bg-garis has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teks2">
+            <label className="inline-flex cursor-pointer items-center rounded-full bg-aksi px-8 py-3 font-medium text-white transition-colors hover:bg-aksi-gelap has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teks2">
               Foto tray
               <input
                 type="file"

@@ -1,10 +1,10 @@
+import { Suspense } from "react";
 import Tray from "./tray";
 
-export default async function Home({
-  searchParams,
-}: {
-  searchParams: Promise<{ error?: string }>;
-}) {
-  const { error } = await searchParams;
-  return <Tray errorAwal={error} />;
+export default function Home() {
+  return (
+    <Suspense>
+      <Tray />
+    </Suspense>
+  );
 }
