@@ -8,6 +8,8 @@ export const metadata: Metadata = { title: "Evaluasi | EggCheck" };
 const kartu = { border: "1px solid #D3DFEC" };
 
 export default function Evaluasi() {
+  const perKelas = HITUNG.mae.slice(0, 3);
+  const total = HITUNG.mae[3];
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-4 md:py-6">
       <header className="mb-8 flex items-start justify-between gap-4">
@@ -40,10 +42,10 @@ export default function Evaluasi() {
             <thead className="text-teks2">
               <tr>
                 <th className="px-4 py-3 font-medium">Kelas</th>
-                <th className="px-4 py-3 font-medium">Precision</th>
-                <th className="px-4 py-3 font-medium">Recall</th>
-                <th className="px-4 py-3 font-medium">mAP50</th>
-                <th className="px-4 py-3 font-medium">mAP50-95</th>
+                <th className="px-4 py-3 text-center font-medium">Precision</th>
+                <th className="px-4 py-3 text-center font-medium">Recall</th>
+                <th className="px-4 py-3 text-center font-medium">mAP50</th>
+                <th className="px-4 py-3 text-center font-medium">mAP50-95</th>
               </tr>
             </thead>
             <tbody className="tabular-nums">
@@ -55,10 +57,10 @@ export default function Evaluasi() {
                       {k.kelas}
                     </span>
                   </td>
-                  <td className="px-4 py-3">{persen(k.p)}</td>
-                  <td className="px-4 py-3">{persen(k.r)}</td>
-                  <td className="px-4 py-3">{persen(k.map50)}</td>
-                  <td className="px-4 py-3">{persen(k.map5095)}</td>
+                  <td className="px-4 py-3 text-center">{persen(k.p)}</td>
+                  <td className="px-4 py-3 text-center">{persen(k.r)}</td>
+                  <td className="px-4 py-3 text-center">{persen(k.map50)}</td>
+                  <td className="px-4 py-3 text-center">{persen(k.map5095)}</td>
                 </tr>
               ))}
             </tbody>
@@ -70,26 +72,35 @@ export default function Evaluasi() {
       </section>
 
       <section className="mb-8">
-        <h2 className="mb-3 text-lg font-semibold">Akurasi hitungan</h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-          {HITUNG.mae.map((m) => (
-            <div key={m.label} className="rounded-2xl bg-kartu p-4" style={kartu}>
-              <p className="text-sm text-teks2">Meleset {m.label.toLowerCase()}</p>
-              <p className="mt-1 text-2xl font-semibold tabular-nums">{desimal(m.nilai)}</p>
-              <p className="text-xs text-teks2">telur per foto</p>
-            </div>
-          ))}
-          <div className="col-span-2 rounded-2xl bg-kartu p-4 sm:col-span-1" style={kartu}>
+        <h2 className="mb-3 text-lg font-semibold">Akurasi hitung</h2>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-2xl bg-kartu p-4" style={kartu}>
+            <p className="text-sm text-teks2">Rata-rata meleset</p>
+            <p className="mt-1 text-3xl font-semibold tabular-nums">{desimal(total.nilai)}</p>
+            <p className="mt-1 text-xs text-teks2">
+              telur per foto (normal {desimal(perKelas[0].nilai)}, retak {desimal(perKelas[1].nilai)}, kotor{" "}
+              {desimal(perKelas[2].nilai)})
+            </p>
+          </div>
+          <div className="rounded-2xl bg-kartu p-4" style={kartu}>
             <p className="text-sm text-teks2">Hitungan tepat</p>
-            <p className="mt-1 text-2xl font-semibold tabular-nums">{persen(HITUNG.tepat / HITUNG.foto)}</p>
-            <p className="text-xs text-teks2">
-              {HITUNG.tepat} dari {HITUNG.foto} foto
+            <p className="mt-1 text-3xl font-semibold tabular-nums">{persen(HITUNG.tepat / HITUNG.foto)}</p>
+            <p className="mt-1 text-xs text-teks2">
+              {HITUNG.tepat} dari {HITUNG.foto} foto tepat di semua kelas
             </p>
           </div>
         </div>
-        <p className="mt-3 text-sm text-teks2">
-          Rata-rata selisih jumlah telur per foto antara hasil model dan label asli. Makin kecil makin baik.
-        </p>
+      </section>
+
+      <section className="mb-8">
+        <h2 className="mb-3 text-lg font-semibold">Catatan</h2>
+        <ul className="list-disc space-y-2 pl-5 text-sm text-teks2">
+          <li>
+            Data test berasal dari dataset publik dan kebanyakan berisi satu telur per foto, jadi di foto tray yang
+            padat akurasinya bisa lebih rendah.
+          </li>
+          <li>Kesalahan paling sering: telur retak dan kotor tertukar, dan telur terlewat di tray yang penuh.</li>
+        </ul>
       </section>
 
       <section className="mb-8">
@@ -116,16 +127,13 @@ export default function Evaluasi() {
             <figcaption className="mt-2 text-xs text-teks2">Kurva precision dan recall tiap kelas.</figcaption>
           </figure>
         </div>
+        <p className="mt-3 text-sm text-teks2">
+          Grafik dari data validasi (455 foto) saat training, jadi angkanya sedikit berbeda dari tabel di atas yang
+          memakai data test.
+        </p>
       </section>
 
-      <section>
-        <h2 className="mb-3 text-lg font-semibold">Perlu diingat</h2>
-        <ul className="list-disc space-y-2 pl-5 text-sm text-teks2">
-          <li>Sebagian besar foto uji hanya berisi satu telur, jadi angka di atas lebih tinggi dari kondisi tray asli.</li>
-          <li>Hitungan paling sering meleset di tray yang sangat padat, dan pada retak tunggal yang terbaca normal atau kotor.</li>
-          <li>Pengujian dengan foto tray sendiri menyusul.</li>
-        </ul>
-      </section>
+      <p className="text-xs text-teks2">Model YOLO11n, 50 epoch, gambar 640 px.</p>
     </main>
   );
 }
