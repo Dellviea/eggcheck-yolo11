@@ -142,11 +142,13 @@ export default function Tray() {
               label="Masalah"
               angka={jumlah("retak") + jumlah("kotor")}
               ket={`${jumlah("retak")} retak · ${jumlah("kotor")} kotor`}
+              bg="#FBEAEA"
+              warnaAngka="#B33A3A"
             />
           </div>
 
           <div>
-            <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-aksi px-8 py-3.5 font-medium text-white shadow-sm transition-colors hover:bg-aksi-gelap has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teks2 has-[:focus-visible]:ring-offset-2">
+            <label className="tombol-foto flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-8 py-3.5 font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teks2">
               <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                 <path d="M4 8h3l1.5-2h7L17 8h3v11H4z" strokeLinejoin="round" />
                 <circle cx="12" cy="13" r="3.5" />
@@ -180,7 +182,8 @@ export default function Tray() {
               step="0.05"
               value={conf}
               onChange={(e) => setConf(Number(e.target.value))}
-              className="mt-3 w-full accent-aksi"
+              className="mt-3 w-full"
+              style={{ accentColor: "#2D3A48" }}
             />
             <div className="mt-1 flex justify-between text-[11px] text-teks2">
               <span>longgar</span>
@@ -199,12 +202,31 @@ export default function Tray() {
   );
 }
 
-function Kartu({ label, angka, ket }: { label: string; angka: number | string; ket: string }) {
+function Kartu({
+  label,
+  angka,
+  ket,
+  bg,
+  warnaAngka,
+}: {
+  label: string;
+  angka: number | string;
+  ket: string;
+  bg?: string;
+  warnaAngka?: string;
+}) {
   return (
-    <div className="rounded-2xl bg-kartu p-3 sm:p-4">
+    <div
+      className="rounded-2xl bg-kartu p-3 sm:p-4"
+      style={{ border: "1px solid #D3DFEC", ...(bg && { background: bg }) }}
+    >
       <p className="text-sm text-teks2">{label}</p>
-      <p className="mt-1 text-3xl font-semibold tabular-nums">{angka}</p>
-      <p className="mt-1 text-xs text-teks2">{ket}</p>
+      <p className="mt-1 text-3xl font-semibold tabular-nums" style={warnaAngka ? { color: warnaAngka } : undefined}>
+        {angka}
+      </p>
+      <p className="mt-1 text-xs" style={{ color: "#55667A" }}>
+        {ket}
+      </p>
     </div>
   );
 }

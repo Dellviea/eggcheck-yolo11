@@ -20,3 +20,12 @@ body {
   color: var(--color-teks);
   font-family: var(--font-sans), system-ui, sans-serif;
 }
+
+.tombol-foto {
+  background: #b9cce0;
+  color: #24313f;
+}
+
+.tombol-foto:hover {
+  background: #a7bed6;
+}
