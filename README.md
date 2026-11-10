@@ -1,7 +1,7 @@
 # EggCheck
 
-Hitung dan sortir telur dalam satu tray (normal, retak, kotor) dari foto HP.
-Final project mata kuliah Computer Vision.
+Web app untuk ngecek telur satu tray sekaligus. Foto pakai HP, nanti kelihatan berapa telur yang normal, retak, dan kotor.
+Dibuat untuk tugas akhir Computer Vision.
 
 ## Struktur
 
