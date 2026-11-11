@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# disalin dari onnxruntime-web saat dev/build
+/public/ort/

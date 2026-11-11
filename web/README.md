@@ -1,6 +1,6 @@
 # EggCheck web
 
-Web app Next.js + Tailwind. Deteksi nanti jalan di browser (ONNX), tanpa backend.
+Web app Next.js + Tailwind. Deteksi jalan di browser (ONNX Runtime Web), tanpa backend.
 
 ## Jalankan
 
@@ -14,9 +14,11 @@ Buka http://localhost:3000.
 ## Struktur
 
 ```
-app/page.tsx      halaman utama
-app/tray.tsx      foto, kartu angka, tombol, slider, pesan error
-app/contoh.ts     data contoh sementara (diganti hasil deteksi)
+app/page.tsx        halaman utama (deteksi)
+app/tray.tsx        foto, kartu angka, tombol, slider, pesan error
+app/deteksi.ts      muat model, letterbox, decode output, NMS
+app/kelas.ts        nama dan warna kelas
+app/dataset, evaluasi, tentang   halaman info
+public/models/      eggcheck.onnx dan meta.json
+scripts/salin-ort.mjs   salin file wasm ke public/ort/ (otomatis saat dev dan build)
 ```
-
-Status: baru tampilan, deteksi belum tersambung.
