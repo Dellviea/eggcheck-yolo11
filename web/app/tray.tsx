@@ -25,7 +25,6 @@ export default function Tray() {
   const [error, setError] = useState<keyof typeof PESAN | null>(null);
   const [kualitas, setKualitas] = useState<"gelap" | null>(null);
   const [proses, setProses] = useState(false);
-  const [tarik, setTarik] = useState(false);
 
   useEffect(() => {
     let batal = false;
@@ -105,19 +104,7 @@ export default function Tray() {
       <div className="flex min-h-0 flex-1 flex-col gap-3 md:grid md:grid-cols-[3fr_2fr] md:grid-rows-[minmax(0,1fr)] md:gap-8">
         <section className="flex min-h-0 flex-1 flex-col">
           <div
-            onDragOver={(e) => {
-              e.preventDefault();
-              setTarik(true);
-            }}
-            onDragLeave={() => setTarik(false)}
-            onDrop={(e) => {
-              e.preventDefault();
-              setTarik(false);
-              pilihFile(e.dataTransfer.files[0]);
-            }}
-            className={`relative min-h-40 flex-1 overflow-hidden rounded-3xl border bg-kartu ${
-              tarik ? "border-teks2" : "border-garis"
-            }`}
+            className="relative min-h-40 flex-1 overflow-hidden rounded-3xl border border-garis bg-kartu"
           >
             {foto ? (
               <svg
@@ -157,7 +144,7 @@ export default function Tray() {
               </svg>
             ) : (
               <div className="flex h-full items-center justify-center p-6 text-center text-sm text-teks2">
-                Pilih foto tray atau tarik ke sini
+                Foto tray akan muncul di sini
               </div>
             )}
             {proses && (
@@ -195,27 +182,46 @@ export default function Tray() {
           </div>
 
           <div>
-            <label
-              aria-disabled={proses || statusModel !== "siap"}
-              className="tombol-foto flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-8 py-3.5 font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teks2"
-            >
-              <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                <path d="M4 8h3l1.5-2h7L17 8h3v11H4z" strokeLinejoin="round" />
-                <circle cx="12" cy="13" r="3.5" />
-              </svg>
-              {proses ? "Memproses…" : "Foto tray"}
-              <input
-                type="file"
-                accept="image/*"
-                disabled={proses || statusModel !== "siap"}
-                className="sr-only"
-                onChange={(e) => {
-                  pilihFile(e.target.files?.[0]);
-                  e.target.value = "";
-                }}
-              />
-            </label>
-            <p className="mt-2 hidden text-center text-xs text-teks2 md:block">atau tarik foto ke area di sebelah kiri</p>
+            <div className="flex flex-col gap-2">
+              {[
+                { teks: "Ambil foto", kamera: true },
+                { teks: "Pilih dari galeri", kamera: false },
+              ].map(({ teks, kamera }) => (
+                <label
+                  key={teks}
+                  aria-disabled={proses || statusModel !== "siap"}
+                  className={`tombol-foto flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-8 py-3.5 font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teks2 ${
+                    kamera ? "md:hidden" : ""
+                  }`}
+                >
+                  <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                    <path d="M4 8h3l1.5-2h7L17 8h3v11H4z" strokeLinejoin="round" />
+                    <circle cx="12" cy="13" r="3.5" />
+                  </svg>
+                  {proses ? (
+                    "Memproses…"
+                  ) : kamera ? (
+                    teks
+                  ) : (
+                    <>
+                      <span className="md:hidden">{teks}</span>
+                      <span className="hidden md:inline">Foto tray</span>
+                    </>
+                  )}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    capture={kamera ? "environment" : undefined}
+                    disabled={proses || statusModel !== "siap"}
+                    className="sr-only"
+                    onChange={(e) => {
+                      pilihFile(e.target.files?.[0]);
+                      e.target.value = "";
+                    }}
+                  />
+                </label>
+              ))}
+            </div>
           </div>
 
           <div className="rounded-2xl bg-kartu p-4">
