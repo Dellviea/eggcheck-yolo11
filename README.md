@@ -4,12 +4,15 @@ Cek kualitas satu tray telur cukup dengan satu foto. Deteksi telur normal, retak
 
 **EggCheck** membantu peternak dan pedagang telur mengecek satu tray sekaligus, cukup dari satu foto HP. Setiap telur ditandai otomatis sebagai **normal**, **retak**, atau **kotor**, lengkap dengan jumlah dan persentase telur yang layak jual. Deteksinya memakai YOLO11 dan berjalan langsung di browser, tanpa perlu install aplikasi atau server.
 
+Demo: https://eggcheck-yolo11.vercel.app
+
 ## Struktur
 
 ```
 training/eggcheck_training.ipynb   siapkan data, training, evaluasi, export model (Google Colab)
 training/requirements.txt          library yang dipakai notebook
-hasil/                             hasil training: laporan, grafik, dan model hasil export
+hasil/                             hasil training baseline: laporan, grafik, dan model hasil export (dipakai web)
+hasil_bersih/                      hasil eksperimen data bersih: laporan dan grafik
 web/                               web app Next.js, model jalan di browser
 ```
 
@@ -18,9 +21,10 @@ web/                               web app Next.js, model jalan di browser
 1. Buka `training/eggcheck_training.ipynb` di Google Colab (File > Open notebook > GitHub).
 2. Runtime > Change runtime type > **T4 GPU**.
 3. Secrets (ikon kunci di sidebar kiri): tambahkan `ROBOFLOW_API_KEY` dari Roboflow (Settings > API Keys).
-4. Runtime > Run all. Di akhir, `hasil.zip` otomatis terunduh.
+4. Di sel konfigurasi, pilih `RUN`: `"baseline"` (semua data) atau `"bersih"` (tanpa foto cangkang pecah).
+5. Runtime > Run all. Di akhir, `hasil_<RUN>.zip` otomatis terunduh.
 
-Isi `hasil.zip`:
+Isi zip:
 
 - `reports/` statistik data, metrik test, akurasi hitung per foto
 - `export/eggcheck.onnx` dan `export/meta.json` → disalin ke `web/public/models/`
@@ -31,6 +35,8 @@ Hasil di test publik (314 foto):
 | Precision | Recall | mAP50 | mAP50-95 |
 | --- | --- | --- | --- |
 | 93,9% | 94,3% | 97,3% | 95,6% |
+
+Model `bersih` (foto cangkang pecah dibuang dari data latih) di test yang sama: mAP50 91,9%, recall retak 79,8%. Lebih rendah karena test masih berisi foto cangkang pecah, jadi web memakai model baseline. Detailnya di `hasil_bersih/`.
 
 ## Menjalankan web
 
