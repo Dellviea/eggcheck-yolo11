@@ -103,11 +103,9 @@ export default function Tray() {
         <Nav />
       </header>
 
-      <div className="flex min-h-0 flex-1 flex-col gap-3 md:grid md:grid-cols-[3fr_2fr] md:grid-rows-[minmax(0,1fr)] md:gap-8">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 md:grid md:grid-cols-[2fr_1fr] md:grid-rows-[minmax(0,1fr)] md:gap-8">
         <section className="flex min-h-0 flex-1 flex-col">
-          <div
-            className="relative min-h-40 flex-1 overflow-hidden rounded-lg border border-garis bg-kartu"
-          >
+          <div className="papan relative min-h-40 flex-1 overflow-hidden">
             {foto ? (
               <svg
                 viewBox={`0 0 ${ukuran.w} ${ukuran.h}`}
@@ -165,31 +163,9 @@ export default function Tray() {
             )}
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-teks2">
-            <ul className="flex gap-2">
-              {NAMA_KELAS.map((kelas) => {
-                const mati = sembunyi.includes(kelas);
-                return (
-                  <li key={kelas}>
-                    <button
-                      type="button"
-                      aria-pressed={!mati}
-                      title={mati ? "Tampilkan kotak" : "Sembunyikan kotak"}
-                      onClick={() => setSembunyi(mati ? sembunyi.filter((k) => k !== kelas) : [...sembunyi, kelas])}
-                      className="flex items-center gap-1.5 rounded-md px-2 py-1 hover:bg-kartu"
-                      style={{ opacity: mati ? 0.45 : 1, textDecoration: mati ? "line-through" : "none" }}
-                    >
-                      <span className="size-3 rounded-sm" style={{ background: WARNA[kelas] }} />
-                      {kelas}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
         </section>
 
-        <section className="space-y-3 md:space-y-5 md:overflow-y-auto">
+        <section className="space-y-3 md:space-y-5">
           <div className="ringkasan">
             <Kartu label="Total" angka={total} ket="telur" tunggu={tunggu} />
             <Kartu label="Layak" angka={`${layak}%`} ket={`${jumlah("normal")} normal`} tunggu={tunggu} />
@@ -197,7 +173,7 @@ export default function Tray() {
               label="Masalah"
               angka={jumlah("retak") + jumlah("kotor")}
               ket={`${jumlah("retak")} retak · ${jumlah("kotor")} kotor`}
-              warnaAngka="#B33A3A"
+              warnaAngka="#C62828"
               tunggu={tunggu}
             />
           </div>
@@ -245,7 +221,7 @@ export default function Tray() {
             </div>
           </div>
 
-          <div className="rounded-lg border border-garis bg-white p-4">
+          <div>
             <div className="flex items-center justify-between text-sm">
               <label htmlFor="conf" className="font-medium">
                 Confidence
@@ -262,7 +238,7 @@ export default function Tray() {
               disabled={proses}
               onChange={(e) => setConf(Number(e.target.value))}
               className="mt-3 w-full"
-              style={{ accentColor: "#18181B" }}
+              style={{ accentColor: "#2563EB" }}
             />
             <div className="mt-1 flex justify-between text-[11px] text-teks2">
               <span>longgar</span>
@@ -270,10 +246,37 @@ export default function Tray() {
             </div>
           </div>
 
+          <div>
+            <p className="text-sm font-medium">Kelas</p>
+            <ul className="mt-1">
+              {NAMA_KELAS.map((kelas) => {
+                const mati = sembunyi.includes(kelas);
+                return (
+                  <li key={kelas} className="baris-kelas-item">
+                    <button
+                      type="button"
+                      aria-pressed={!mati}
+                      title={mati ? "Tampilkan kotak" : "Sembunyikan kotak"}
+                      onClick={() => setSembunyi(mati ? sembunyi.filter((k) => k !== kelas) : [...sembunyi, kelas])}
+                      className="flex w-full items-center justify-between py-2 text-sm"
+                      style={{ opacity: mati ? 0.45 : 1 }}
+                    >
+                      <span className="flex items-center gap-2">
+                        <span className="size-3 rounded-full" style={{ background: WARNA[kelas] }} />
+                        <span style={{ textDecoration: mati ? "line-through" : "none" }}>{kelas}</span>
+                      </span>
+                      <span className="angka font-semibold">{tunggu ? "–" : jumlah(kelas)}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
           {pesan.map(
             (k) =>
               k && (
-                <p key={k} role="alert" className="rounded-lg border border-retak/40 bg-retak/10 p-4 text-sm">
+                <p key={k} role="alert" className="papan p-4 text-sm" style={{ background: "#FEF2F2", borderColor: "#FECACA" }}>
                   {PESAN[k]}
                 </p>
               ),
@@ -298,7 +301,7 @@ function Kartu({
   tunggu?: boolean;
 }) {
   return (
-    <div className="p-4">
+    <div className="py-1">
       <p className="text-sm text-teks2">{label}</p>
       <p
         className={`angka mt-1 text-2xl font-semibold tabular-nums ${tunggu ? "berkedip" : ""}`}
