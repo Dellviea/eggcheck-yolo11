@@ -5,7 +5,7 @@ import { HITUNG, PER_KELAS, RINGKASAN, desimal, persen } from "./data";
 
 export const metadata: Metadata = { title: "Evaluasi | EggCheck" };
 
-const kartu = { border: "1px solid #D3DFEC" };
+const kartu = { border: "1px solid #D4D4D8" };
 
 export default function Evaluasi() {
   const perKelas = HITUNG.mae.slice(0, 3);
@@ -14,7 +14,7 @@ export default function Evaluasi() {
     <main className="mx-auto w-full max-w-6xl px-4 py-4 md:py-6">
       <header className="mb-8 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">EggCheck</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">EggCheck</h1>
           <p className="mt-1 text-teks2">Seberapa akurat modelnya</p>
         </div>
         <Nav />
@@ -24,9 +24,9 @@ export default function Evaluasi() {
         <h2 className="judul-bagian mb-3 text-lg font-semibold">Ringkasan</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {RINGKASAN.map((r) => (
-            <div key={r.label} className="rounded-2xl bg-kartu p-4" style={kartu}>
+            <div key={r.label} className="rounded-lg bg-white p-4" style={kartu}>
               <p className="text-sm text-teks2">{r.label}</p>
-              <p className="mt-1 text-3xl font-semibold tabular-nums">{persen(r.nilai)}</p>
+              <p className="angka mt-1 text-2xl font-semibold tabular-nums">{persen(r.nilai)}</p>
             </div>
           ))}
         </div>
@@ -37,7 +37,7 @@ export default function Evaluasi() {
 
       <section className="mb-8">
         <h2 className="judul-bagian mb-3 text-lg font-semibold">Per kelas</h2>
-        <div className="overflow-x-auto rounded-2xl bg-kartu" style={kartu}>
+        <div className="overflow-x-auto rounded-lg bg-white" style={kartu}>
           <table className="w-full text-left text-sm">
             <thead className="kepala-tabel">
               <tr>
@@ -50,7 +50,7 @@ export default function Evaluasi() {
             </thead>
             <tbody className="tabular-nums">
               {PER_KELAS.map((k) => (
-                <tr key={k.kelas} style={{ borderTop: "1px solid #D3DFEC" }}>
+                <tr key={k.kelas} style={{ borderTop: "1px solid #D4D4D8" }}>
                   <td className="px-4 py-3">
                     <span className="flex items-center gap-2 font-medium">
                       <span className="rounded-sm" style={{ width: 12, height: 12, background: k.warna }} />
@@ -74,17 +74,17 @@ export default function Evaluasi() {
       <section className="mb-8">
         <h2 className="judul-bagian mb-3 text-lg font-semibold">Akurasi hitung</h2>
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-2xl bg-kartu p-4" style={kartu}>
+          <div className="rounded-lg bg-white p-4" style={kartu}>
             <p className="text-sm text-teks2">Rata-rata meleset</p>
-            <p className="mt-1 text-3xl font-semibold tabular-nums">{desimal(total.nilai)}</p>
+            <p className="angka mt-1 text-2xl font-semibold tabular-nums">{desimal(total.nilai)}</p>
             <p className="mt-1 text-xs text-teks2">
               telur per foto (normal {desimal(perKelas[0].nilai)}, retak {desimal(perKelas[1].nilai)}, kotor{" "}
               {desimal(perKelas[2].nilai)})
             </p>
           </div>
-          <div className="rounded-2xl bg-kartu p-4" style={kartu}>
+          <div className="rounded-lg bg-white p-4" style={kartu}>
             <p className="text-sm text-teks2">Hitungan tepat</p>
-            <p className="mt-1 text-3xl font-semibold tabular-nums">{persen(HITUNG.tepat / HITUNG.foto)}</p>
+            <p className="angka mt-1 text-2xl font-semibold tabular-nums">{persen(HITUNG.tepat / HITUNG.foto)}</p>
             <p className="mt-1 text-xs text-teks2">
               {HITUNG.tepat} dari {HITUNG.foto} foto tepat di semua kelas
             </p>
@@ -111,7 +111,7 @@ export default function Evaluasi() {
       <section className="mb-8">
         <h2 className="judul-bagian mb-3 text-lg font-semibold">Grafik</h2>
         <div className="grid gap-3 sm:grid-cols-2">
-          <figure className="rounded-2xl bg-kartu p-3" style={kartu}>
+          <figure className="rounded-lg bg-white p-3" style={kartu}>
             <div className="relative rounded-lg bg-white" style={{ aspectRatio: "4 / 3" }}>
               <Image
                 src="/evaluasi/confusion_matrix_normalized.png"
@@ -123,7 +123,7 @@ export default function Evaluasi() {
             </div>
             <figcaption className="mt-2 text-xs text-teks2">Confusion matrix. Baris = prediksi model, kolom = label asli. Kolom background berarti kotak berlebih yang tidak ada telurnya.</figcaption>
           </figure>
-          <figure className="rounded-2xl bg-kartu p-3" style={kartu}>
+          <figure className="rounded-lg bg-white p-3" style={kartu}>
             <div className="relative rounded-lg bg-white" style={{ aspectRatio: "4 / 3" }}>
               <Image
                 src="/evaluasi/BoxPR_curve.png"

@@ -3,8 +3,8 @@ import Nav from "../nav";
 
 export const metadata: Metadata = { title: "Dataset | EggCheck" };
 
-const kartu = { border: "1px solid #D3DFEC" };
-const garis = { borderTop: "1px solid #D3DFEC" };
+const kartu = { border: "1px solid #D4D4D8" };
+const garis = { borderTop: "1px solid #D4D4D8" };
 const angka = (x: number) => x.toLocaleString("id-ID");
 
 const SUMBER = [
@@ -43,7 +43,7 @@ export default function Dataset() {
     <main className="mx-auto w-full max-w-6xl px-4 py-4 md:py-6">
       <header className="mb-8 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">EggCheck</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">EggCheck</h1>
           <p className="mt-1 text-teks2">Dari mana datanya dan bagaimana dibersihkan</p>
         </div>
         <Nav />
@@ -51,7 +51,7 @@ export default function Dataset() {
 
       <section className="mb-8">
         <h2 className="judul-bagian mb-3 text-lg font-semibold">Sumber dan lisensi</h2>
-        <div className="overflow-x-auto rounded-2xl bg-kartu" style={kartu}>
+        <div className="overflow-x-auto rounded-lg bg-white" style={kartu}>
           <table className="w-full text-left text-sm">
             <thead className="kepala-tabel">
               <tr>
@@ -87,7 +87,7 @@ export default function Dataset() {
         <h2 className="judul-bagian mb-3 text-lg font-semibold">Pemetaan kelas</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {PEMETAAN.map((p) => (
-            <div key={p.dataset} className="rounded-2xl bg-kartu p-4" style={kartu}>
+            <div key={p.dataset} className="rounded-lg bg-white p-4" style={kartu}>
               <p className="font-medium">{p.dataset}</p>
               <ul className="mt-2 space-y-1 text-sm text-teks">
                 {p.isi.map((i) => (
@@ -115,7 +115,7 @@ export default function Dataset() {
         </ul>
 
         <p className="mb-2 mt-5 text-sm font-medium">Hasil setelah dibersihkan</p>
-        <div className="overflow-x-auto rounded-2xl bg-kartu" style={kartu}>
+        <div className="overflow-x-auto rounded-lg bg-white" style={kartu}>
           <table className="w-full text-left text-sm">
             <thead className="kepala-tabel">
               <tr>

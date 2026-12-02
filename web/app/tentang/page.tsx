@@ -28,14 +28,14 @@ const BATASAN = [
   "Hasilnya membantu menyortir, tapi tidak menggantikan pengecekan langsung.",
 ];
 
-const kartu = { border: "1px solid #D3DFEC" };
+const kartu = { border: "1px solid #D4D4D8" };
 
 export default function Tentang() {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-4 md:py-6">
       <header className="mb-8 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">EggCheck</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">EggCheck</h1>
           <p className="mt-1 text-teks2">Cara kerja, tips foto, dan hal yang perlu diingat</p>
         </div>
         <Nav />
@@ -45,11 +45,11 @@ export default function Tentang() {
         <h2 className="judul-bagian mb-3 text-lg font-semibold">Cara kerja</h2>
         <ol className="grid gap-3 sm:grid-cols-3">
           {LANGKAH.map((l, i) => (
-            <li key={l.judul} className="rounded-2xl bg-kartu p-4" style={kartu}>
+            <li key={l.judul} className="rounded-lg bg-white p-4" style={kartu}>
               <p className="flex items-center gap-2 font-medium" style={{ minHeight: 24 }}>
                 <span
                   className="inline-flex items-center justify-center rounded-full text-sm"
-                  style={{ width: 24, height: 24, background: "#B9CCE0", color: "#24313F" }}
+                  style={{ width: 24, height: 24, background: "#18181B", color: "#FFFFFF" }}
                 >
                   {i + 1}
                 </span>
@@ -68,7 +68,7 @@ export default function Tentang() {
         <h2 className="judul-bagian mb-3 text-lg font-semibold">Tiga kelas</h2>
         <ul className="grid gap-3 sm:grid-cols-3">
           {KELAS.map((k) => (
-            <li key={k.nama} className="rounded-2xl bg-kartu p-4" style={kartu}>
+            <li key={k.nama} className="rounded-lg bg-white p-4" style={kartu}>
               <p className="flex items-center gap-2 font-medium" style={{ minHeight: 24 }}>
                 <span className="rounded-sm" style={{ width: 14, height: 14, background: k.warna }} />
                 {k.nama}
