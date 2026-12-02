@@ -25,6 +25,8 @@ export default function Tray() {
   const [error, setError] = useState<keyof typeof PESAN | null>(null);
   const [kualitas, setKualitas] = useState<"gelap" | null>(null);
   const [proses, setProses] = useState(false);
+  const [sembunyi, setSembunyi] = useState<Kelas[]>([]);
+  const [sorot, setSorot] = useState<number | null>(null);
 
   useEffect(() => {
     let batal = false;
@@ -114,17 +116,24 @@ export default function Tray() {
                 aria-label="Foto tray dengan kotak deteksi"
               >
                 <image href={foto} width={ukuran.w} height={ukuran.h} />
-                {kotak.map((d) => (
-                  <g key={d.id}>
+                {kotak
+                  .filter((d) => !sembunyi.includes(d.kelas))
+                  .map((d) => (
+                  <g
+                    key={d.id}
+                    opacity={sorot === null || sorot === d.id ? 1 : 0.3}
+                    onMouseEnter={() => setSorot(d.id)}
+                    onMouseLeave={() => setSorot(null)}
+                  >
                     <rect
                       x={d.x}
                       y={d.y}
                       width={d.w}
                       height={d.h}
                       rx={Math.min(d.w, d.h) * 0.12}
-                      fill="none"
+                      fill="transparent"
                       stroke={WARNA[d.kelas]}
-                      strokeWidth="2"
+                      strokeWidth={sorot === d.id ? 4 : 2}
                       vectorEffect="non-scaling-stroke"
                     />
                     <text
@@ -137,6 +146,7 @@ export default function Tray() {
                       paintOrder="stroke"
                       fontWeight="600"
                     >
+                      {sorot === d.id ? `${d.kelas} ` : ""}
                       {d.conf.toFixed(2)}
                     </text>
                   </g>
@@ -156,13 +166,25 @@ export default function Tray() {
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-teks2">
-            <ul className="flex gap-4">
-              {NAMA_KELAS.map((kelas) => (
-                <li key={kelas} className="flex items-center gap-1.5">
-                  <span className="size-3 rounded-sm" style={{ background: WARNA[kelas] }} />
-                  {kelas}
-                </li>
-              ))}
+            <ul className="flex gap-2">
+              {NAMA_KELAS.map((kelas) => {
+                const mati = sembunyi.includes(kelas);
+                return (
+                  <li key={kelas}>
+                    <button
+                      type="button"
+                      aria-pressed={!mati}
+                      title={mati ? "Tampilkan kotak" : "Sembunyikan kotak"}
+                      onClick={() => setSembunyi(mati ? sembunyi.filter((k) => k !== kelas) : [...sembunyi, kelas])}
+                      className="flex items-center gap-1.5 rounded-md px-2 py-1 hover:bg-kartu"
+                      style={{ opacity: mati ? 0.45 : 1, textDecoration: mati ? "line-through" : "none" }}
+                    >
+                      <span className="size-3 rounded-sm" style={{ background: WARNA[kelas] }} />
+                      {kelas}
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </section>
