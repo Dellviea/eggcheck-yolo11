@@ -28,8 +28,6 @@ const BATASAN = [
   "Hasilnya membantu menyortir, tapi tidak menggantikan pengecekan langsung.",
 ];
 
-const kartu = { border: "1px solid #D4D4D8" };
-
 export default function Tentang() {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-4 md:py-6">
@@ -43,19 +41,19 @@ export default function Tentang() {
 
       <section className="mb-8">
         <h2 className="judul-bagian mb-3 text-lg font-semibold">Cara kerja</h2>
-        <ol className="grid gap-3 sm:grid-cols-3">
+        <ol className="daftar-garis max-w-2xl">
           {LANGKAH.map((l, i) => (
-            <li key={l.judul} className="rounded-lg bg-white p-4" style={kartu}>
-              <p className="flex items-center gap-2 font-medium" style={{ minHeight: 24 }}>
-                <span
-                  className="inline-flex items-center justify-center rounded-full text-sm"
-                  style={{ width: 24, height: 24, background: "#18181B", color: "#FFFFFF" }}
-                >
-                  {i + 1}
-                </span>
-                {l.judul}
-              </p>
-              <p className="mt-2 text-sm text-teks2">{l.isi}</p>
+            <li key={l.judul} className="flex gap-3 py-3">
+              <span
+                className="mt-0.5 inline-flex shrink-0 items-center justify-center rounded-full text-sm font-medium"
+                style={{ width: 24, height: 24, background: "#2563EB", color: "#FFFFFF" }}
+              >
+                {i + 1}
+              </span>
+              <div>
+                <p className="font-medium">{l.judul}</p>
+                <p className="text-teks2">{l.isi}</p>
+              </div>
             </li>
           ))}
         </ol>
@@ -66,14 +64,14 @@ export default function Tentang() {
 
       <section className="mb-8">
         <h2 className="judul-bagian mb-3 text-lg font-semibold">Tiga kelas</h2>
-        <ul className="grid gap-3 sm:grid-cols-3">
+        <ul className="daftar-garis max-w-2xl">
           {KELAS.map((k) => (
-            <li key={k.nama} className="rounded-lg bg-white p-4" style={kartu}>
-              <p className="flex items-center gap-2 font-medium" style={{ minHeight: 24 }}>
-                <span className="rounded-sm" style={{ width: 14, height: 14, background: k.warna }} />
-                {k.nama}
-              </p>
-              <p className="mt-2 text-sm text-teks2">{k.isi}</p>
+            <li key={k.nama} className="flex gap-3 py-3">
+              <span className="mt-1.5 shrink-0 rounded-full" style={{ width: 12, height: 12, background: k.warna }} />
+              <div>
+                <p className="font-medium">{k.nama}</p>
+                <p className="text-teks2">{k.isi}</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -83,7 +81,7 @@ export default function Tentang() {
       <div className="grid gap-8 sm:grid-cols-2">
         <section>
           <h2 className="judul-bagian mb-3 text-lg font-semibold">Tips foto</h2>
-          <ul className="list-disc space-y-2 pl-5 text-sm text-teks">
+          <ul className="list-disc space-y-2 pl-5 text-base text-teks">
             {TIPS.map((t) => (
               <li key={t}>{t}</li>
             ))}
@@ -92,7 +90,7 @@ export default function Tentang() {
 
         <section>
           <h2 className="judul-bagian mb-3 text-lg font-semibold">Yang perlu diingat</h2>
-          <ul className="list-disc space-y-2 pl-5 text-sm text-teks">
+          <ul className="list-disc space-y-2 pl-5 text-base text-teks">
             {BATASAN.map((b) => (
               <li key={b}>{b}</li>
             ))}
