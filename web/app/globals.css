@@ -95,3 +95,20 @@ body {
     animation-duration: 3s;
   }
 }
+
+/* kamera hanya untuk layar sentuh (HP, tablet) */
+.tombol-kamera,
+.teks-sentuh {
+  display: none;
+}
+@media (pointer: coarse) {
+  .tombol-kamera {
+    display: flex;
+  }
+  .teks-sentuh {
+    display: inline;
+  }
+  .teks-mouse {
+    display: none;
+  }
+}

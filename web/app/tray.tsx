@@ -191,7 +191,7 @@ export default function Tray() {
                   key={teks}
                   aria-disabled={proses || statusModel !== "siap"}
                   className={`tombol-foto flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-8 py-3.5 font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teks2 ${
-                    kamera ? "md:hidden" : ""
+                    kamera ? "tombol-kamera" : ""
                   }`}
                 >
                   <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -204,8 +204,8 @@ export default function Tray() {
                     teks
                   ) : (
                     <>
-                      <span className="md:hidden">{teks}</span>
-                      <span className="hidden md:inline">Foto tray</span>
+                      <span className="teks-sentuh">{teks}</span>
+                      <span className="teks-mouse">Foto tray</span>
                     </>
                   )}
                   <input
