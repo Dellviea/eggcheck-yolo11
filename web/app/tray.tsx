@@ -89,7 +89,7 @@ export default function Tray() {
     <main className="mx-auto flex h-dvh w-full max-w-6xl flex-col px-4 py-4 md:py-6">
       <header className="mb-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2 md:mb-4">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">EggCheck</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">EggCheck</h1>
           <p className="mt-1 text-teks2">Foto satu tray, lihat hasilnya</p>
           {statusModel === "memuat" && (
             <p role="status" className="mt-1 flex items-center gap-2 text-xs text-teks2">
@@ -104,7 +104,7 @@ export default function Tray() {
       <div className="flex min-h-0 flex-1 flex-col gap-3 md:grid md:grid-cols-[3fr_2fr] md:grid-rows-[minmax(0,1fr)] md:gap-8">
         <section className="flex min-h-0 flex-1 flex-col">
           <div
-            className="relative min-h-40 flex-1 overflow-hidden rounded-3xl border border-garis bg-kartu"
+            className="relative min-h-40 flex-1 overflow-hidden rounded-lg border border-garis bg-kartu"
           >
             {foto ? (
               <svg
@@ -168,14 +168,13 @@ export default function Tray() {
         </section>
 
         <section className="space-y-3 md:space-y-5 md:overflow-y-auto">
-          <div className="grid grid-cols-3 gap-3">
+          <div className="ringkasan">
             <Kartu label="Total" angka={total} ket="telur" tunggu={tunggu} />
             <Kartu label="Layak" angka={`${layak}%`} ket={`${jumlah("normal")} normal`} tunggu={tunggu} />
             <Kartu
               label="Masalah"
               angka={jumlah("retak") + jumlah("kotor")}
               ket={`${jumlah("retak")} retak · ${jumlah("kotor")} kotor`}
-              bg="#FBEAEA"
               warnaAngka="#B33A3A"
               tunggu={tunggu}
             />
@@ -190,7 +189,7 @@ export default function Tray() {
                 <label
                   key={teks}
                   aria-disabled={proses || statusModel !== "siap"}
-                  className={`tombol-foto flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-8 py-3.5 font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teks2 ${
+                  className={`tombol-foto flex w-full cursor-pointer items-center justify-center gap-2 rounded-md px-8 py-3 font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teks2 ${
                     kamera ? "tombol-kamera" : ""
                   }`}
                 >
@@ -224,7 +223,7 @@ export default function Tray() {
             </div>
           </div>
 
-          <div className="rounded-2xl bg-kartu p-4">
+          <div className="rounded-lg border border-garis bg-white p-4">
             <div className="flex items-center justify-between text-sm">
               <label htmlFor="conf" className="font-medium">
                 Confidence
@@ -241,7 +240,7 @@ export default function Tray() {
               disabled={proses}
               onChange={(e) => setConf(Number(e.target.value))}
               className="mt-3 w-full"
-              style={{ accentColor: "#2D3A48" }}
+              style={{ accentColor: "#18181B" }}
             />
             <div className="mt-1 flex justify-between text-[11px] text-teks2">
               <span>longgar</span>
@@ -252,7 +251,7 @@ export default function Tray() {
           {pesan.map(
             (k) =>
               k && (
-                <p key={k} role="alert" className="rounded-2xl border border-retak/40 bg-retak/10 p-4 text-sm">
+                <p key={k} role="alert" className="rounded-lg border border-retak/40 bg-retak/10 p-4 text-sm">
                   {PESAN[k]}
                 </p>
               ),
@@ -267,25 +266,20 @@ function Kartu({
   label,
   angka,
   ket,
-  bg,
   warnaAngka,
   tunggu,
 }: {
   label: string;
   angka: number | string;
   ket: string;
-  bg?: string;
   warnaAngka?: string;
   tunggu?: boolean;
 }) {
   return (
-    <div
-      className="rounded-2xl bg-kartu p-4"
-      style={{ border: "1px solid #D3DFEC", ...(bg && { background: bg }) }}
-    >
+    <div className="p-4">
       <p className="text-sm text-teks2">{label}</p>
       <p
-        className={`mt-1 text-3xl font-semibold tabular-nums ${tunggu ? "berkedip" : ""}`}
+        className={`angka mt-1 text-2xl font-semibold tabular-nums ${tunggu ? "berkedip" : ""}`}
         style={warnaAngka ? { color: warnaAngka } : undefined}
       >
         {tunggu ? "–" : angka}

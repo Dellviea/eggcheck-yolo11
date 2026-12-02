@@ -19,7 +19,7 @@ export default function Nav() {
           key={m.href}
           href={m.href}
           aria-current={path === m.href ? "page" : undefined}
-          className="nav-tab rounded-full px-2.5 py-1.5 sm:px-3"
+          className="nav-tab rounded-md px-2.5 py-1.5 sm:px-3"
         >
           {m.teks}
         </Link>
