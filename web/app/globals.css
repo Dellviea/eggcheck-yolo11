@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-latar: #fafafa;
-  --color-kartu: #f4f4f5;
-  --color-garis: #d4d4d8;
-  --color-teks: #18181b;
-  --color-teks2: #52525b;
+  --color-latar: #ffffff;
+  --color-kartu: #f1f5f9;
+  --color-garis: #e2e8f0;
+  --color-teks: #0f172a;
+  --color-teks2: #475569;
   --color-retak: #e0676a;
   --font-sans: var(--font-geist-sans);
 }
@@ -15,57 +15,75 @@ html {
 }
 
 body {
-  background: var(--color-latar);
+  background-color: var(--color-latar);
   color: var(--color-teks);
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
 .tombol-foto {
-  background: #18181b;
-  color: #ffffff;
+  background: #2563eb;
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.15);
 }
 
 .tombol-foto:hover {
-  background: #3f3f46;
+  background: #1d4ed8;
 }
 
 .nav-tab {
-  color: #52525b;
-  transition: background-color 0.15s;
+  color: #475569;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
 }
 
 .nav-tab:hover {
-  background: #f4f4f5;
+  color: #0f172a;
 }
 
 .nav-tab[aria-current="page"] {
-  background: #e4e4e7;
-  color: #18181b;
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+  font-weight: 600;
 }
 
 .judul-bagian {
-  border-left: 3px solid #18181b;
-  padding-left: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2563eb;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .kepala-tabel {
-  background: #e4e4e7;
-  color: #18181b;
+  background: #eff6ff;
+  color: #0f172a;
+}
+
+.papan {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.baris-kelas-item + .baris-kelas-item {
+  border-top: 1px solid #e2e8f0;
 }
 
 .spinner {
   display: inline-block;
   width: 16px;
   height: 16px;
-  border: 2px solid #d4d4d8;
-  border-top-color: #52525b;
+  border: 2px solid #dbeafe;
+  border-top-color: #2563eb;
   border-radius: 50%;
   animation: putar 0.8s linear infinite;
 }
 
 .lapisan-proses {
-  background: rgba(250, 250, 250, 0.75);
-  color: #18181b;
+  background: rgba(255, 255, 255, 0.8);
+  color: #0f172a;
 }
 
 .berkedip {
@@ -116,13 +134,22 @@ body {
 .ringkasan {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border: 1px solid #d4d4d8;
-  border-radius: 8px;
-  background: #fff;
-}
-.ringkasan > div + div {
-  border-left: 1px solid #d4d4d8;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
 }
 .angka {
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.daftar-garis > li + li {
+  border-top: 1px solid #e2e8f0;
+}
+
+.deret-angka {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
 }
