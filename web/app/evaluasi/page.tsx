@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Nav from "../nav";
-import { HITUNG, PER_KELAS, RINGKASAN, persen } from "./data";
+import { HITUNG, PER_KELAS, RINGKASAN, desimal, persen } from "./data";
 
 export const metadata: Metadata = { title: "Evaluasi | EggCheck" };
 
@@ -68,10 +69,43 @@ export default function Evaluasi() {
         </p>
       </section>
 
-      <p className="max-w-prose text-base text-teks">
-        Test kebanyakan berisi satu telur per foto. Di foto dengan 10 telur ke atas, hitungan tepat hanya{" "}
-        {persen(HITUNG.padat.tepat / HITUNG.padat.foto)}, biasanya karena telur terhitung berlebih.
-      </p>
+      <section className="grid gap-x-12 gap-y-6 md:grid-cols-2">
+        <div>
+          <h2 className="judul-bagian mb-3 text-lg font-semibold">Hitungan telur</h2>
+          <div className="deret-angka">
+            <div>
+              <p className="text-sm text-teks2">Rata-rata meleset</p>
+              <p className="angka mt-1 text-2xl font-semibold tabular-nums">{desimal(HITUNG.mae[3].nilai)}</p>
+              <p className="mt-1 text-xs text-teks2">telur per foto</p>
+            </div>
+            <div>
+              <p className="text-sm text-teks2">Hitungan tepat</p>
+              <p className="angka mt-1 text-2xl font-semibold tabular-nums">{persen(HITUNG.tepat / HITUNG.foto)}</p>
+              <p className="mt-1 text-xs text-teks2">
+                {HITUNG.tepat} dari {HITUNG.foto} foto
+              </p>
+            </div>
+          </div>
+          <p className="mt-4 text-base text-teks">
+            Test kebanyakan berisi satu telur per foto. Di foto dengan 10 telur ke atas, hitungan tepat hanya{" "}
+            {persen(HITUNG.padat.tepat / HITUNG.padat.foto)}, biasanya karena telur terhitung berlebih.
+          </p>
+        </div>
+
+        <figure>
+          <h2 className="judul-bagian mb-3 text-lg font-semibold">Confusion matrix</h2>
+          <div className="relative" style={{ aspectRatio: "4 / 3", border: "1px solid #E2E8F0", borderRadius: 12 }}>
+            <Image
+              src="/evaluasi/confusion_matrix_normalized.png"
+              alt="Confusion matrix ternormalisasi"
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-contain p-2"
+            />
+          </div>
+          <figcaption className="mt-2 text-xs text-teks2">Kolom background = kotak berlebih yang tidak ada telurnya.</figcaption>
+        </figure>
+      </section>
     </main>
   );
 }
