@@ -22,9 +22,9 @@ export default function Evaluasi() {
 
       <section className="mb-8">
         <h2 className="judul-bagian mb-3 text-lg font-semibold">Ringkasan</h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="deret-angka">
           {RINGKASAN.map((r) => (
-            <div key={r.label} className="rounded-lg bg-white p-4" style={kartu}>
+            <div key={r.label}>
               <p className="text-sm text-teks2">{r.label}</p>
               <p className="angka mt-1 text-2xl font-semibold tabular-nums">{persen(r.nilai)}</p>
             </div>
@@ -73,8 +73,8 @@ export default function Evaluasi() {
 
       <section className="mb-8">
         <h2 className="judul-bagian mb-3 text-lg font-semibold">Akurasi hitung</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-lg bg-white p-4" style={kartu}>
+        <div className="deret-angka">
+          <div>
             <p className="text-sm text-teks2">Rata-rata meleset</p>
             <p className="angka mt-1 text-2xl font-semibold tabular-nums">{desimal(total.nilai)}</p>
             <p className="mt-1 text-xs text-teks2">
@@ -82,7 +82,7 @@ export default function Evaluasi() {
               {desimal(perKelas[2].nilai)})
             </p>
           </div>
-          <div className="rounded-lg bg-white p-4" style={kartu}>
+          <div>
             <p className="text-sm text-teks2">Hitungan tepat</p>
             <p className="angka mt-1 text-2xl font-semibold tabular-nums">{persen(HITUNG.tepat / HITUNG.foto)}</p>
             <p className="mt-1 text-xs text-teks2">
