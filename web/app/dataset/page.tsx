@@ -47,23 +47,23 @@ export default function Dataset() {
           <table className="w-full text-left text-sm">
             <thead className="kepala-tabel">
               <tr>
-                <th className="px-4 py-3 font-medium">Dataset</th>
-                <th className="px-4 py-3 text-center font-medium">Gambar</th>
-                <th className="px-4 py-3 text-center font-medium">Lisensi</th>
-                <th className="px-4 py-3 font-medium">Peran</th>
+                <th className="px-2 py-3 sm:px-4 font-medium">Dataset</th>
+                <th className="px-2 py-3 sm:px-4 text-center font-medium">Gambar</th>
+                <th className="px-2 py-3 sm:px-4 text-center font-medium">Lisensi</th>
+                <th className="px-2 py-3 sm:px-4 font-medium">Peran</th>
               </tr>
             </thead>
             <tbody>
               {SUMBER.map((s) => (
                 <tr key={s.nama} style={garis}>
-                  <td className="px-4 py-3 font-medium">
+                  <td className="px-2 py-3 sm:px-4 font-medium">
                     <a href={s.href} target="_blank" rel="noreferrer" className="underline underline-offset-2">
                       {s.nama}
                     </a>
                   </td>
-                  <td className="px-4 py-3 text-center tabular-nums">{angka(s.gambar)}</td>
-                  <td className="px-4 py-3 text-center">CC BY 4.0</td>
-                  <td className="px-4 py-3">{s.peran}</td>
+                  <td className="px-2 py-3 sm:px-4 text-center tabular-nums">{angka(s.gambar)}</td>
+                  <td className="px-2 py-3 sm:px-4 text-center">CC BY 4.0</td>
+                  <td className="px-2 py-3 sm:px-4">{s.peran}</td>
                 </tr>
               ))}
             </tbody>

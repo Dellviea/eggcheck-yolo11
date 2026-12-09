@@ -39,26 +39,26 @@ export default function Evaluasi() {
           <table className="w-full text-left text-sm">
             <thead className="kepala-tabel">
               <tr>
-                <th className="px-4 py-3 font-medium">Kelas</th>
-                <th className="px-4 py-3 text-center font-medium">Precision</th>
-                <th className="px-4 py-3 text-center font-medium">Recall</th>
-                <th className="px-4 py-3 text-center font-medium">mAP50</th>
-                <th className="px-4 py-3 text-center font-medium">mAP50-95</th>
+                <th className="px-2 py-3 sm:px-4 font-medium">Kelas</th>
+                <th className="px-2 py-3 sm:px-4 text-center font-medium">Precision</th>
+                <th className="px-2 py-3 sm:px-4 text-center font-medium">Recall</th>
+                <th className="px-2 py-3 sm:px-4 text-center font-medium">mAP50</th>
+                <th className="px-2 py-3 sm:px-4 text-center font-medium">mAP50-95</th>
               </tr>
             </thead>
             <tbody className="tabular-nums">
               {PER_KELAS.map((k) => (
                 <tr key={k.kelas} style={{ borderTop: "1px solid #E2E8F0" }}>
-                  <td className="px-4 py-3">
+                  <td className="px-2 py-3 sm:px-4">
                     <span className="flex items-center gap-2 font-medium">
                       <span className="rounded-sm" style={{ width: 12, height: 12, background: k.warna }} />
                       {k.kelas}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-center">{persen(k.p)}</td>
-                  <td className="px-4 py-3 text-center">{persen(k.r)}</td>
-                  <td className="px-4 py-3 text-center">{persen(k.map50)}</td>
-                  <td className="px-4 py-3 text-center">{persen(k.map5095)}</td>
+                  <td className="px-2 py-3 sm:px-4 text-center">{persen(k.p)}</td>
+                  <td className="px-2 py-3 sm:px-4 text-center">{persen(k.r)}</td>
+                  <td className="px-2 py-3 sm:px-4 text-center">{persen(k.map50)}</td>
+                  <td className="px-2 py-3 sm:px-4 text-center">{persen(k.map5095)}</td>
                 </tr>
               ))}
             </tbody>

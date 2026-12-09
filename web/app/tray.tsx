@@ -88,7 +88,7 @@ export default function Tray() {
   }
 
   return (
-    <main className="mx-auto flex h-dvh w-full max-w-6xl flex-col px-4 py-4 md:py-6">
+    <main className="mx-auto flex w-full max-w-6xl md:h-dvh flex-col px-4 py-4 md:py-6">
       <header className="mb-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2 md:mb-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">EggCheck</h1>
@@ -105,7 +105,10 @@ export default function Tray() {
 
       <div className="flex min-h-0 flex-1 flex-col gap-3 md:grid md:grid-cols-[2fr_1fr] md:grid-rows-[minmax(0,1fr)] md:gap-8">
         <section className="flex min-h-0 flex-1 flex-col">
-          <div className="papan relative min-h-40 flex-1 overflow-hidden">
+          <div
+            className="papan area-foto relative overflow-hidden"
+            style={{ "--rasio": foto ? `${ukuran.w} / ${ukuran.h}` : "4 / 3" } as React.CSSProperties}
+          >
             {foto ? (
               <svg
                 viewBox={`0 0 ${ukuran.w} ${ukuran.h}`}
