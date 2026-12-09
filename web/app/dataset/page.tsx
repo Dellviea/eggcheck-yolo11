@@ -164,10 +164,9 @@ export default function Dataset() {
 
       <section>
         <h2 className="judul-bagian mb-3 text-lg font-semibold">Foto sendiri</h2>
-        <p className="max-w-prose text-sm text-teks">
-          Tim juga mengumpulkan foto tray sendiri dengan kamera HP, dengan variasi cahaya, sudut, jenis tray, dan warna
-          telur. Foto ini dipakai sebagai data test dan aturan pelabelannya akan ditulis di sini. Bagian ini masih
-          dikerjakan.
+        <p className="max-w-prose text-base text-teks">
+          Foto tray sendiri belum dikumpulkan. Rencananya dipakai sebagai data test dengan variasi cahaya, sudut,
+          dan jenis tray, lalu aturan pelabelannya ditulis di sini.
         </p>
       </section>
     </main>
