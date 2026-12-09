@@ -85,11 +85,11 @@ export default function Dataset() {
 
       <section className="mb-8">
         <h2 className="judul-bagian mb-3 text-lg font-semibold">Pemetaan kelas</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-8 sm:grid-cols-2">
           {PEMETAAN.map((p) => (
             <div key={p.dataset} className="rounded-lg bg-white p-4" style={kartu}>
               <p className="font-medium">{p.dataset}</p>
-              <ul className="mt-2 space-y-1 text-sm text-teks">
+              <ul className="mt-2 space-y-1 text-teks">
                 {p.isi.map((i) => (
                   <li key={i}>{i}</li>
                 ))}
