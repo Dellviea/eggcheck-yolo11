@@ -22,14 +22,6 @@ const SUMBER = [
   },
 ];
 
-const PEMETAAN = [
-  { dataset: "egg-egg v34", isi: ["good → normal", "demage → retak", "dirty → kotor"] },
-  {
-    dataset: "Egg v3",
-    isi: ["normaleggs → normal", "crackeggs → retak", "dirtyeggs → kotor"],
-  },
-];
-
 const HASIL = [
   { split: "Train", gambar: 7078, normal: 10869, retak: 10178, kotor: 9200 },
   { split: "Valid", gambar: 455, normal: 568, retak: 483, kotor: 438 },
@@ -83,91 +75,16 @@ export default function Dataset() {
         </p>
       </section>
 
-      <section className="mb-8">
-        <h2 className="judul-bagian mb-3 text-lg font-semibold">Pemetaan kelas</h2>
-        <div className="grid gap-8 sm:grid-cols-2">
-          {PEMETAAN.map((p) => (
-            <div key={p.dataset}>
-              <p className="font-medium">{p.dataset}</p>
-              <ul className="mt-2 space-y-1 text-teks">
-                {p.isi.map((i) => (
-                  <li key={i}>{i}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <p className="mt-3 text-sm text-teks2">
-          Kelas CalciumCoatedeggs, Discoloredeggs, dan SoftshellEgg dari Egg v3 tidak dipakai dan dibuang.
-        </p>
-      </section>
-
-      <section className="mb-8">
-        <h2 className="judul-bagian mb-3 text-lg font-semibold">Pembersihan</h2>
-        <ul className="max-w-prose list-disc space-y-2 pl-5 text-base text-teks">
-          <li>Data awal 8.336 gambar (4.498 dari egg-egg dan 3.838 dari Egg).</li>
-          <li>477 gambar dibuang karena tidak punya kelas yang dipakai.</li>
-          <li>12 foto dobel antar dataset dibuang (dicek dengan perceptual hash).</li>
-          <li>
-            Pembagian train, valid, dan test dari Roboflow dipertahankan, tidak dibagi ulang. Train sudah berisi
-            salinan augmentasi, jadi kalau dibagi ulang, foto yang sama bisa ikut ke valid atau test.
-          </li>
-        </ul>
-
-        <p className="mb-2 mt-5 text-sm font-medium">Hasil setelah dibersihkan</p>
-        <div className="overflow-x-auto rounded-lg bg-white" style={kartu}>
-          <table className="w-full text-left text-sm">
-            <thead className="kepala-tabel">
-              <tr>
-                <th className="px-4 py-3 font-medium">Bagian</th>
-                <th className="px-4 py-3 text-center font-medium">Gambar</th>
-                <th className="px-4 py-3 text-center font-medium">Normal</th>
-                <th className="px-4 py-3 text-center font-medium">Retak</th>
-                <th className="px-4 py-3 text-center font-medium">Kotor</th>
-              </tr>
-            </thead>
-            <tbody className="tabular-nums">
-              {HASIL.map((h) => (
-                <tr key={h.split} style={garis}>
-                  <td className="px-4 py-3 font-medium">{h.split}</td>
-                  <td className="px-4 py-3 text-center">{angka(h.gambar)}</td>
-                  <td className="px-4 py-3 text-center">{angka(h.normal)}</td>
-                  <td className="px-4 py-3 text-center">{angka(h.retak)}</td>
-                  <td className="px-4 py-3 text-center">{angka(h.kotor)}</td>
-                </tr>
-              ))}
-              <tr style={garis} className="font-medium">
-                <td className="px-4 py-3">Total</td>
-                <td className="px-4 py-3 text-center">{angka(jumlah("gambar"))}</td>
-                <td className="px-4 py-3 text-center">{angka(jumlah("normal"))}</td>
-                <td className="px-4 py-3 text-center">{angka(jumlah("retak"))}</td>
-                <td className="px-4 py-3 text-center">{angka(jumlah("kotor"))}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-3 text-sm text-teks2">Angka kelas adalah jumlah objek (telur) yang dilabeli.</p>
-      </section>
-
-      <section className="mb-8">
-        <h2 className="judul-bagian mb-3 text-lg font-semibold">Temuan pada label</h2>
-        <ul className="max-w-prose list-disc space-y-2 pl-5 text-base text-teks">
-          <li>Kelas retak bercampur dengan cangkang pecah, terutama di foto egg6_damaged. Karena itu, di model ini retak berarti rusak (retak atau pecah).</li>
-          <li>Ada beberapa label kotor yang keliru, misalnya egg6_dirty-33.</li>
-          <li>
-            Percobaan perbaikan: 1.443 foto egg6_damaged dibuang dari data train dan valid, lalu model dilatih ulang. Di
-            test yang sama (masih berisi foto itu), mAP50 turun dari 97,3% ke 91,9% dan recall retak dari 92,0% ke
-            79,8%. Karena itu web tetap memakai model awal.
-          </li>
-        </ul>
-      </section>
-
       <section>
-        <h2 className="judul-bagian mb-3 text-lg font-semibold">Foto sendiri</h2>
-        <p className="max-w-prose text-base text-teks">
-          Foto tray sendiri belum dikumpulkan. Rencananya dipakai sebagai data test dengan variasi cahaya, sudut,
-          dan jenis tray, lalu aturan pelabelannya ditulis di sini.
-        </p>
+        <h2 className="judul-bagian mb-3 text-lg font-semibold">Data yang dipakai</h2>
+        <ul className="max-w-prose list-disc space-y-2 pl-5 text-base text-teks">
+          <li>Kelas dari dua dataset disamakan jadi normal, retak, dan kotor.</li>
+          <li>Gambar tanpa kelas yang dipakai dan foto dobel antar dataset dibuang.</li>
+          <li>
+            Hasilnya {angka(jumlah("gambar"))} gambar: train {angka(HASIL[0].gambar)}, valid {angka(HASIL[1].gambar)}, test{" "}
+            {angka(HASIL[2].gambar)}.
+          </li>
+        </ul>
       </section>
     </main>
   );
