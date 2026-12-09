@@ -154,7 +154,11 @@ export default function Dataset() {
         <ul className="max-w-prose list-disc space-y-2 pl-5 text-base text-teks">
           <li>Kelas retak bercampur dengan cangkang pecah, terutama di foto egg6_damaged. Karena itu, di model ini retak berarti rusak (retak atau pecah).</li>
           <li>Ada beberapa label kotor yang keliru, misalnya egg6_dirty-33.</li>
-          <li>Rencana perbaikan: membuang foto egg6_damaged, melatih ulang, lalu membandingkannya dengan hasil sekarang.</li>
+          <li>
+            Percobaan perbaikan: 1.443 foto egg6_damaged dibuang dari data train dan valid, lalu model dilatih ulang. Di
+            test yang sama (masih berisi foto itu), mAP50 turun dari 97,3% ke 91,9% dan recall retak dari 92,0% ke
+            79,8%. Karena itu web tetap memakai model awal.
+          </li>
         </ul>
       </section>
 
