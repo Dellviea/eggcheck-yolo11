@@ -11,7 +11,7 @@ Demo: https://eggcheck-yolo11.vercel.app
 ```
 training/eggcheck_training.ipynb   siapkan data, training, evaluasi, export model (Google Colab)
 training/requirements.txt          library yang dipakai notebook
-hasil/                             hasil training baseline: laporan, grafik, dan model hasil export (dipakai web)
+hasil/                             hasil training baseline: laporan dan grafik
 hasil_bersih/                      hasil eksperimen data bersih: laporan dan grafik
 web/                               web app Next.js, model jalan di browser
 ```
