@@ -168,3 +168,14 @@ body {
     min-height: 10rem;
   }
 }
+
+.hitungan-grid {
+  display: grid;
+  gap: 24px 48px;
+}
+@media (min-width: 768px) {
+  .hitungan-grid {
+    grid-template-columns: 1fr 400px;
+    align-items: start;
+  }
+}

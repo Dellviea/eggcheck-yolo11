@@ -69,7 +69,7 @@ export default function Evaluasi() {
         </p>
       </section>
 
-      <section className="grid gap-x-12 gap-y-6 md:grid-cols-2">
+      <section className="hitungan-grid">
         <div>
           <h2 className="judul-bagian mb-3 text-lg font-semibold">Hitungan telur</h2>
           <div className="deret-angka">
