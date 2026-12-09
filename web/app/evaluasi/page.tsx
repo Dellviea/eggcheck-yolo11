@@ -94,7 +94,7 @@ export default function Evaluasi() {
 
       <section className="mb-8">
         <h2 className="judul-bagian mb-3 text-lg font-semibold">Catatan</h2>
-        <ul className="list-disc space-y-2 pl-5 text-sm text-teks max-w-prose">
+        <ul className="list-disc space-y-2 pl-5 text-base text-teks max-w-prose">
           <li>
             Data test berasal dari dataset publik dan kebanyakan berisi satu telur per foto, jadi di foto tray yang
             padat akurasinya bisa lebih rendah.

@@ -104,7 +104,7 @@ export default function Dataset() {
 
       <section className="mb-8">
         <h2 className="judul-bagian mb-3 text-lg font-semibold">Pembersihan</h2>
-        <ul className="max-w-prose list-disc space-y-2 pl-5 text-sm text-teks">
+        <ul className="max-w-prose list-disc space-y-2 pl-5 text-base text-teks">
           <li>Data awal 8.336 gambar (4.498 dari egg-egg dan 3.838 dari Egg).</li>
           <li>477 gambar dibuang karena tidak punya kelas yang dipakai.</li>
           <li>12 foto dobel antar dataset dibuang (dicek dengan perceptual hash).</li>
@@ -151,7 +151,7 @@ export default function Dataset() {
 
       <section className="mb-8">
         <h2 className="judul-bagian mb-3 text-lg font-semibold">Temuan pada label</h2>
-        <ul className="max-w-prose list-disc space-y-2 pl-5 text-sm text-teks">
+        <ul className="max-w-prose list-disc space-y-2 pl-5 text-base text-teks">
           <li>Kelas retak bercampur dengan cangkang pecah, terutama di foto egg6_damaged. Karena itu, di model ini retak berarti rusak (retak atau pecah).</li>
           <li>Ada beberapa label kotor yang keliru, misalnya egg6_dirty-33.</li>
           <li>Rencana perbaikan: membuang foto egg6_damaged, melatih ulang, lalu membandingkannya dengan hasil sekarang.</li>
