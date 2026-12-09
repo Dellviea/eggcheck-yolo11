@@ -3,8 +3,8 @@ import Nav from "../nav";
 
 export const metadata: Metadata = { title: "Dataset | EggCheck" };
 
-const kartu = { border: "1px solid #D4D4D8" };
-const garis = { borderTop: "1px solid #D4D4D8" };
+const kartu = { border: "1px solid #E2E8F0" };
+const garis = { borderTop: "1px solid #E2E8F0" };
 const angka = (x: number) => x.toLocaleString("id-ID");
 
 const SUMBER = [

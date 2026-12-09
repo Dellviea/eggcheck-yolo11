@@ -5,7 +5,7 @@ import { HITUNG, PER_KELAS, RINGKASAN, desimal, persen } from "./data";
 
 export const metadata: Metadata = { title: "Evaluasi | EggCheck" };
 
-const kartu = { border: "1px solid #D4D4D8" };
+const kartu = { border: "1px solid #E2E8F0" };
 
 export default function Evaluasi() {
   const perKelas = HITUNG.mae.slice(0, 3);
@@ -50,7 +50,7 @@ export default function Evaluasi() {
             </thead>
             <tbody className="tabular-nums">
               {PER_KELAS.map((k) => (
-                <tr key={k.kelas} style={{ borderTop: "1px solid #D4D4D8" }}>
+                <tr key={k.kelas} style={{ borderTop: "1px solid #E2E8F0" }}>
                   <td className="px-4 py-3">
                     <span className="flex items-center gap-2 font-medium">
                       <span className="rounded-sm" style={{ width: 12, height: 12, background: k.warna }} />
