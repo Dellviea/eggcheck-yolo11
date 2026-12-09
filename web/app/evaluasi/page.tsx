@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Nav from "../nav";
-import { HITUNG, PER_KELAS, RINGKASAN, desimal, persen } from "./data";
+import { HITUNG, PER_KELAS, RINGKASAN, persen } from "./data";
 
 export const metadata: Metadata = { title: "Evaluasi | EggCheck" };
 
 const kartu = { border: "1px solid #E2E8F0" };
 
 export default function Evaluasi() {
-  const perKelas = HITUNG.mae.slice(0, 3);
-  const total = HITUNG.mae[3];
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-4 md:py-6">
       <header className="mb-8 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
@@ -71,78 +68,10 @@ export default function Evaluasi() {
         </p>
       </section>
 
-      <section className="mb-8">
-        <h2 className="judul-bagian mb-3 text-lg font-semibold">Akurasi hitung</h2>
-        <div className="deret-angka">
-          <div>
-            <p className="text-sm text-teks2">Rata-rata meleset</p>
-            <p className="angka mt-1 text-2xl font-semibold tabular-nums">{desimal(total.nilai)}</p>
-            <p className="mt-1 text-xs text-teks2">
-              telur per foto (normal {desimal(perKelas[0].nilai)}, retak {desimal(perKelas[1].nilai)}, kotor{" "}
-              {desimal(perKelas[2].nilai)})
-            </p>
-          </div>
-          <div>
-            <p className="text-sm text-teks2">Hitungan tepat</p>
-            <p className="angka mt-1 text-2xl font-semibold tabular-nums">{persen(HITUNG.tepat / HITUNG.foto)}</p>
-            <p className="mt-1 text-xs text-teks2">
-              {HITUNG.tepat} dari {HITUNG.foto} foto tepat di semua kelas
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="mb-8">
-        <h2 className="judul-bagian mb-3 text-lg font-semibold">Catatan</h2>
-        <ul className="list-disc space-y-2 pl-5 text-base text-teks max-w-prose">
-          <li>
-            Data test berasal dari dataset publik dan kebanyakan berisi satu telur per foto, jadi di foto tray yang
-            padat akurasinya bisa lebih rendah.
-          </li>
-          <li>Kesalahan paling sering: model menghitung telur berlebih di tray yang padat. Retak dan kotor jarang tertukar.</li>
-          <li>
-            Di foto berisi lebih dari satu telur, hitungan tepat {persen(HITUNG.banyak.tepat / HITUNG.banyak.foto)} (
-            {HITUNG.banyak.tepat} dari {HITUNG.banyak.foto} foto). Di foto dengan 10 telur ke atas,{" "}
-            {persen(HITUNG.padat.tepat / HITUNG.padat.foto)} ({HITUNG.padat.tepat} dari {HITUNG.padat.foto} foto).
-          </li>
-        </ul>
-      </section>
-
-      <section className="mb-8">
-        <h2 className="judul-bagian mb-3 text-lg font-semibold">Grafik</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <figure className="rounded-lg bg-white p-3" style={kartu}>
-            <div className="relative rounded-lg bg-white" style={{ aspectRatio: "4 / 3" }}>
-              <Image
-                src="/evaluasi/confusion_matrix_normalized.png"
-                alt="Confusion matrix ternormalisasi"
-                fill
-                sizes="(min-width: 640px) 50vw, 100vw"
-                className="object-contain"
-              />
-            </div>
-            <figcaption className="mt-2 text-xs text-teks2">Confusion matrix. Baris = prediksi model, kolom = label asli. Kolom background berarti kotak berlebih yang tidak ada telurnya.</figcaption>
-          </figure>
-          <figure className="rounded-lg bg-white p-3" style={kartu}>
-            <div className="relative rounded-lg bg-white" style={{ aspectRatio: "4 / 3" }}>
-              <Image
-                src="/evaluasi/BoxPR_curve.png"
-                alt="Kurva precision-recall"
-                fill
-                sizes="(min-width: 640px) 50vw, 100vw"
-                className="object-contain"
-              />
-            </div>
-            <figcaption className="mt-2 text-xs text-teks2">Kurva precision dan recall tiap kelas.</figcaption>
-          </figure>
-        </div>
-        <p className="mt-3 text-sm text-teks2">
-          Grafik dari data validasi (455 foto) saat training, jadi angkanya sedikit berbeda dari tabel di atas yang
-          memakai data test.
-        </p>
-      </section>
-
-      <p className="text-xs text-teks2">Model YOLO11n, 50 epoch, gambar 640 px.</p>
+      <p className="max-w-prose text-base text-teks">
+        Test kebanyakan berisi satu telur per foto. Di foto dengan 10 telur ke atas, hitungan tepat hanya{" "}
+        {persen(HITUNG.padat.tepat / HITUNG.padat.foto)}, biasanya karena telur terhitung berlebih.
+      </p>
     </main>
   );
 }
