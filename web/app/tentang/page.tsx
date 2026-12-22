@@ -10,9 +10,9 @@ const LANGKAH = [
 ];
 
 const KELAS = [
-  { nama: "Normal", warna: "#5E9E57", isi: "Cangkang utuh dan bersih. Dihitung layak." },
-  { nama: "Retak", warna: "#E0676A", isi: "Cangkang retak atau pecah." },
-  { nama: "Kotor", warna: "#E3A33B", isi: "Ada noda atau kotoran di cangkang." },
+  { nama: "Normal", foto: "normal", warna: "#5E9E57", isi: "Cangkang utuh dan bersih. Dihitung layak." },
+  { nama: "Retak", foto: "retak", warna: "#E0676A", isi: "Cangkang retak atau pecah." },
+  { nama: "Kotor", foto: "kotor", warna: "#E3A33B", isi: "Ada noda atau kotoran di cangkang." },
 ];
 
 const TIPS = [
@@ -60,15 +60,36 @@ export default function Tentang() {
             {KELAS.map((k) => (
               <li key={k.nama} className="flex gap-3 py-3">
                 <span className="mt-1.5 shrink-0 rounded-full" style={{ width: 12, height: 12, background: k.warna }} />
-                <div>
+                <div className="flex-1">
                   <p className="font-medium">{k.nama}</p>
                   <p className="text-teks2">{k.isi}</p>
                 </div>
+                {k.foto && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={`/contoh/${k.foto}.jpg`} alt={`Contoh telur ${k.nama}`} className="size-16 rounded-lg object-cover" />
+                )}
               </li>
             ))}
           </ul>
         </section>
       </div>
+
+      <section className="mt-8">
+        <h2 className="judul-bagian mb-3 text-lg font-semibold">Seberapa akurat</h2>
+        <p className="mt-3 max-w-prose">
+          Foto uji kebanyakan berisi satu telur. Di foto tray, telur berlubang masih bisa terbaca kotor, jadi cek ulang telur yang ditandai.
+        </p>
+      </section>
+
+      <section className="mt-8">
+        <h2 className="judul-bagian mb-3 text-lg font-semibold">Sumber data dan model</h2>
+        <p className="max-w-prose">
+          Dataset{" "}
+          <a className="underline" href="https://universe.roboflow.com/new-workspace-ltyar/egg-egg-1hseh">egg-egg v34</a> dan{" "}
+          <a className="underline" href="https://universe.roboflow.com/egg-rrh5x/egg-4cbmo">Egg v3</a> dari Roboflow Universe (CC BY 4.0). Model
+          YOLO11 dari Ultralytics (AGPL-3.0).
+        </p>
+      </section>
 
       <section className="mt-8">
         <h2 className="judul-bagian mb-3 text-lg font-semibold">Tips foto</h2>

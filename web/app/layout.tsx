@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Fredoka, Geist } from "next/font/google";
 import "./globals.css";
+
+const judul = Fredoka({ variable: "--font-judul", subsets: ["latin"] });
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${geistSans.variable} h-full antialiased`}>
+    <html lang="id" className={`${geistSans.variable} ${judul.variable} h-full antialiased`}>
       <body className="min-h-full">{children}</body>
     </html>
   );

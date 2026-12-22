@@ -103,8 +103,27 @@ export default function Evaluasi() {
               className="object-contain p-2"
             />
           </div>
-          <figcaption className="mt-2 text-xs text-teks2">Kolom background = kotak berlebih yang tidak ada telurnya.</figcaption>
+          <figcaption className="mt-2 text-xs text-teks2">Bawah: label asli, kiri: tebakan model. Kolom background = kotak berlebih yang tidak ada telurnya.</figcaption>
         </figure>
+      </section>
+
+      <section className="mt-8">
+        <h2 className="judul-bagian mb-3 text-lg font-semibold">Contoh di foto tray</h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {[
+            ["berhasil", "Berhasil", "Telur utuh terbaca normal."],
+            ["retak", "Gagal", "Telur berlubang terbaca kotor, kemungkinan karena lubang yang gelap mirip noda."],
+          ].map(([foto, judul, ket]) => (
+            <figure key={foto} className="papan flex items-center gap-4 p-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/contoh/${foto}.jpg`} alt={ket} className="size-28 shrink-0 rounded-lg object-cover" />
+              <figcaption>
+                <p className="font-semibold">{judul}</p>
+                <p className="text-sm text-teks2">{ket}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
     </main>
   );

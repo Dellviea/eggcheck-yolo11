@@ -28,6 +28,18 @@ export default function Tray() {
   const [sembunyi, setSembunyi] = useState<Kelas[]>([]);
   const [sorot, setSorot] = useState<number | null>(null);
 
+  const papan = useRef<HTMLDivElement>(null);
+  const [layar, setLayar] = useState({ w: 0, h: 0 });
+
+  // ukuran area foto di layar, supaya label tetap terbaca di HP maupun laptop
+  useEffect(() => {
+    const el = papan.current;
+    if (!el) return;
+    const pantau = new ResizeObserver(([e]) => setLayar({ w: e.contentRect.width, h: e.contentRect.height }));
+    pantau.observe(el);
+    return () => pantau.disconnect();
+  }, []);
+
   useEffect(() => {
     let batal = false;
     muatModel()
@@ -46,14 +58,67 @@ export default function Tray() {
     };
   }, []);
 
-  const kotak = (hasil ?? []).filter((d) => d.conf >= conf);
+  const lolos = (hasil ?? []).filter((d) => d.conf >= conf);
+  // potongan telur di tepi foto (jauh lebih sempit/pendek dari yang lain) tidak ikut dihitung
+  const tengah = (n: number[]) => [...n].sort((a, b) => a - b)[Math.floor(n.length / 2)] ?? 0;
+  const lebarUmum = tengah(lolos.map((d) => d.w));
+  const tinggiUmum = tengah(lolos.map((d) => d.h));
+  const kotak = lolos.filter((d) => {
+    const tepiSamping = d.x <= 2 || d.x + d.w >= ukuran.w - 2;
+    const tepiAtasBawah = d.y <= 2 || d.y + d.h >= ukuran.h - 2;
+    return !((tepiSamping && d.w < lebarUmum * 0.5) || (tepiAtasBawah && d.h < tinggiUmum * 0.5));
+  });
   const jumlah = (kelas: Kelas) => kotak.filter((d) => d.kelas === kelas).length;
   const total = kotak.length;
   const layak = total ? Math.round((jumlah("normal") / total) * 100) : 0;
   const tunggu = proses || hasil === null;
   const kosong = hasil !== null && !proses && total === 0;
-  const font = ukuran.w * 0.016;
+  const skala = Math.min(layar.w / ukuran.w, layar.h / ukuran.h) || 1;
+  const font = 13 / skala; // selalu sekitar 13 px di layar
+  const bermasalah = kotak.filter((d) => d.kelas !== "normal");
+  const nomor = (id: number) => bermasalah.findIndex((d) => d.id === id) + 1;
   const pesan: (keyof typeof PESAN | null)[] = [error, kualitas, kosong ? "kosong" : null];
+
+  async function pakaiContoh(nama: string) {
+    try {
+      const blob = await (await fetch(`/contoh/${nama}.jpg`)).blob();
+      pilihFile(new File([blob], `${nama}.jpg`, { type: "image/jpeg" }));
+    } catch {
+      setError("proses");
+    }
+  }
+
+  // foto beserta kotak dan ringkasan, disimpan sebagai JPG
+  async function unduh() {
+    const img = new Image();
+    img.src = foto!;
+    await img.decode();
+    const huruf = Math.max(14, Math.round(ukuran.w * 0.02));
+    const kanvas = document.createElement("canvas");
+    kanvas.width = ukuran.w;
+    kanvas.height = ukuran.h + huruf * 3;
+    const ctx = kanvas.getContext("2d")!;
+    ctx.fillStyle = "#2b2118";
+    ctx.fillRect(0, 0, kanvas.width, kanvas.height);
+    ctx.drawImage(img, 0, 0);
+    ctx.font = `700 ${huruf}px sans-serif`;
+    ctx.lineWidth = Math.max(2, huruf / 6);
+    for (const d of kotak) {
+      ctx.strokeStyle = ctx.fillStyle = WARNA[d.kelas];
+      ctx.strokeRect(d.x, d.y, d.w, d.h);
+      if (d.kelas !== "normal") ctx.fillText(`${nomor(d.id)} ${d.kelas}`, d.x + 6, d.y + huruf);
+    }
+    ctx.fillStyle = "#fff";
+    ctx.fillText(
+      `Total ${total} · normal ${jumlah("normal")} · retak ${jumlah("retak")} · kotor ${jumlah("kotor")}`,
+      huruf,
+      ukuran.h + huruf * 2,
+    );
+    const a = document.createElement("a");
+    a.href = kanvas.toDataURL("image/jpeg", 0.9);
+    a.download = "hasil-eggcheck.jpg";
+    a.click();
+  }
 
   function pilihFile(file?: File) {
     if (!file || proses || statusModel !== "siap") return;
@@ -73,6 +138,7 @@ export default function Tray() {
       setKualitas(cekKualitas(img) ? "gelap" : null);
       setUkuran({ w: img.naturalWidth, h: img.naturalHeight });
       setFoto(url);
+      setSorot(null);
       setHasil(null);
       setProses(true);
       // beri waktu browser menggambar lapisan proses sebelum inferensi
@@ -106,7 +172,8 @@ export default function Tray() {
       <div className="flex min-h-0 flex-1 flex-col gap-3 md:grid md:grid-cols-[2fr_1fr] md:grid-rows-[minmax(0,1fr)] md:gap-8">
         <section className="flex min-h-0 flex-1 flex-col">
           <div
-            className="papan area-foto relative overflow-hidden"
+            ref={papan}
+            className={`papan relative overflow-hidden ${foto ? "area-foto" : "area-kosong"}`}
             style={{ "--rasio": foto ? `${ukuran.w} / ${ukuran.h}` : "4 / 3" } as React.CSSProperties}
           >
             {foto ? (
@@ -137,25 +204,41 @@ export default function Tray() {
                       strokeWidth={sorot === d.id ? 4 : 2}
                       vectorEffect="non-scaling-stroke"
                     />
-                    <text
-                      x={d.x + font * 0.3}
-                      y={d.y + font * 1.1}
-                      fontSize={font}
-                      fill={WARNA[d.kelas]}
-                      stroke="#fff"
-                      strokeWidth={font * 0.25}
-                      paintOrder="stroke"
-                      fontWeight="600"
-                    >
-                      {sorot === d.id ? `${d.kelas} ` : ""}
-                      {d.conf.toFixed(2)}
-                    </text>
+                    {(d.kelas !== "normal" || sorot === d.id) && (
+                      <text
+                        x={d.x + 3 / skala}
+                        y={d.y + font}
+                        fontSize={font}
+                        fill={WARNA[d.kelas]}
+                        stroke="#0f172a"
+                        strokeWidth={3 / skala}
+                        paintOrder="stroke"
+                        fontWeight="700"
+                      >
+                        {d.kelas === "normal" ? d.kelas : `${nomor(d.id)} ${d.kelas}`}
+                      </text>
+                    )}
                   </g>
                 ))}
               </svg>
             ) : (
-              <div className="flex h-full items-center justify-center p-6 text-center text-sm text-teks2">
-                Foto tray akan muncul di sini
+              <div className="sampul flex h-full flex-col justify-end gap-5 p-5 md:p-8">
+                <div>
+                  <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Cek satu tray telur dari satu foto</h2>
+                  <p className="mt-2 max-w-prose">Telur retak dan kotor ditandai langsung di browser. Fotomu tidak dikirim ke mana pun.</p>
+                </div>
+                <div>
+                  <p className="mb-2 font-medium">Belum punya foto? Coba salah satu:</p>
+                  <div className="grid grid-cols-3 gap-3">
+                    {[["tray", "Satu baris penuh"], ["kiri", "Sisi kiri"], ["kanan", "Sisi kanan"]].map(([nama, teks]) => (
+                      <button key={nama} type="button" disabled={statusModel !== "siap"} onClick={() => pakaiContoh(nama)} className="contoh">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={`/contoh/${nama}.jpg`} alt="" className="aspect-[4/3] w-full object-cover" />
+                        <span className="block py-1.5 text-sm">{teks}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
             )}
             {proses && (
@@ -168,8 +251,16 @@ export default function Tray() {
 
         </section>
 
-        <section className="space-y-3 md:space-y-5">
-          <div className="ringkasan">
+        <section className="min-h-0 space-y-3 md:space-y-5 md:overflow-y-auto">
+          {!tunggu && total > 0 && (
+            <p role="status" className={`vonis ${bermasalah.length ? "vonis-awas" : "vonis-aman"}`}>
+              {bermasalah.length
+                ? `${bermasalah.length} dari ${total} telur perlu dipisahkan`
+                : `${total} telur terdeteksi, tidak ada yang bermasalah`}
+            </p>
+          )}
+
+          {foto && <div className="ringkasan">
             <Kartu label="Total" angka={total} ket="telur" tunggu={tunggu} />
             <Kartu label="Layak" angka={`${layak}%`} ket={`${jumlah("normal")} normal`} tunggu={tunggu} />
             <Kartu
@@ -179,7 +270,37 @@ export default function Tray() {
               warnaAngka="#C62828"
               tunggu={tunggu}
             />
-          </div>
+          </div>}
+
+          {!tunggu && total > 0 && (
+            <div>
+              <p className="text-sm font-medium">Peta tray</p>
+              <div className="peta relative mt-2 w-full" style={{ aspectRatio: `${ukuran.w} / ${ukuran.h}` }}>
+                {kotak.map((d) => (
+                  <button
+                    key={d.id}
+                    type="button"
+                    aria-label={`Telur ${d.kelas}`}
+                    onClick={() => setSorot(sorot === d.id ? null : d.id)}
+                    className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full text-xs font-bold"
+                    style={{
+                      left: `${((d.x + d.w / 2) / ukuran.w) * 100}%`,
+                      top: `${((d.y + d.h / 2) / ukuran.h) * 100}%`,
+                      width: `${(d.w / ukuran.w) * 75}%`,
+                      aspectRatio: "1",
+                      background: WARNA[d.kelas],
+                      outline: sorot === d.id ? "3px solid #fff" : "none",
+                    }}
+                  >
+                    {d.kelas === "normal" ? "" : nomor(d.id)}
+                  </button>
+                ))}
+              </div>
+              <button type="button" onClick={unduh} className="tombol-unduh mt-3 w-full rounded-md py-2.5 font-medium">
+                Unduh hasil
+              </button>
+            </div>
+          )}
 
           <div>
             <div className="flex flex-col gap-2">
@@ -205,7 +326,7 @@ export default function Tray() {
                   ) : (
                     <>
                       <span className="teks-sentuh">{teks}</span>
-                      <span className="teks-mouse">Foto tray</span>
+                      <span className="teks-mouse">Pilih foto</span>
                     </>
                   )}
                   <input
@@ -227,7 +348,7 @@ export default function Tray() {
           <div>
             <div className="flex items-center justify-between text-sm">
               <label htmlFor="conf" className="font-medium">
-                Confidence
+                Tingkat keyakinan
               </label>
               <span className="tabular-nums text-teks2">{conf.toFixed(2)}</span>
             </div>
@@ -241,7 +362,7 @@ export default function Tray() {
               disabled={proses}
               onChange={(e) => setConf(Number(e.target.value))}
               className="mt-3 w-full"
-              style={{ accentColor: "#2563EB" }}
+              style={{ accentColor: "#c2410c" }}
             />
             <div className="mt-1 flex justify-between text-[11px] text-teks2">
               <span>longgar</span>
@@ -260,7 +381,10 @@ export default function Tray() {
                       type="button"
                       aria-pressed={!mati}
                       title={mati ? "Tampilkan kotak" : "Sembunyikan kotak"}
-                      onClick={() => setSembunyi(mati ? sembunyi.filter((k) => k !== kelas) : [...sembunyi, kelas])}
+                      onClick={() => {
+                        setSorot(null);
+                        setSembunyi(mati ? sembunyi.filter((k) => k !== kelas) : [...sembunyi, kelas]);
+                      }}
                       className="flex w-full items-center justify-between py-2 text-sm"
                       style={{ opacity: mati ? 0.45 : 1 }}
                     >
@@ -275,6 +399,44 @@ export default function Tray() {
               })}
             </ul>
           </div>
+
+          {!tunggu && bermasalah.length > 0 && (
+            <div>
+              <p className="text-sm font-medium">Telur yang perlu dicek</p>
+              <ul className="mt-2 space-y-2">
+                {bermasalah.map((d, i) => (
+                  <li key={d.id}>
+                    <button
+                      type="button"
+                      aria-pressed={sorot === d.id}
+                      onClick={() => setSorot(sorot === d.id ? null : d.id)}
+                      className="papan flex w-full items-center gap-3 p-2 text-left text-sm"
+                    >
+                      <svg viewBox={`${d.x} ${d.y} ${d.w} ${d.h}`} className="size-14 shrink-0" aria-hidden="true">
+                        <image href={foto!} width={ukuran.w} height={ukuran.h} />
+                      </svg>
+                      <span className="font-medium">
+                        {i + 1}. {d.kelas}
+                      </span>
+                      <span className="ml-auto tabular-nums text-teks2">{Math.round(d.conf * 100)}%</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+          )}
+          {!foto && (
+            <div className="papan p-4">
+              <p className="font-semibold">Biar hasilnya akurat</p>
+              <ul className="mt-2 space-y-2 text-sm">
+                <li>📷 Foto dari atas, seluruh tray masuk bingkai</li>
+                <li>💡 Cahaya terang dan merata, tanpa bayangan</li>
+                <li>✋ Tahan HP stabil supaya tidak blur</li>
+                <li>🔎 Cek ulang telur yang ditandai</li>
+              </ul>
+            </div>
+        )}
 
           {pesan.map(
             (k) =>
