@@ -84,7 +84,7 @@ export default function Tentang() {
       <section className="mt-8">
         <h2 className="judul-bagian mb-3 text-lg font-semibold">Sumber data dan model</h2>
         <p className="max-w-prose">
-          Dataset{" "}
+          Memakai 7.847 foto dari dua dataset publik (7.078 untuk training):{" "}
           <a className="underline" href="https://universe.roboflow.com/new-workspace-ltyar/egg-egg-1hseh">egg-egg v34</a> dan{" "}
           <a className="underline" href="https://universe.roboflow.com/egg-rrh5x/egg-4cbmo">Egg v3</a> dari Roboflow Universe (CC BY 4.0). Model
           YOLO11 dari Ultralytics (AGPL-3.0).
