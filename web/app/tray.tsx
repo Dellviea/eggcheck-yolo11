@@ -255,7 +255,7 @@ export default function Tray() {
           {!tunggu && total > 0 && (
             <p role="status" className={`vonis ${bermasalah.length ? "vonis-awas" : "vonis-aman"}`}>
               {bermasalah.length
-                ? `${bermasalah.length} dari ${total} telur perlu dipisahkan`
+                ? `${bermasalah.length} dari ${total} telur perlu dicek`
                 : `${total} telur terdeteksi, tidak ada yang bermasalah`}
             </p>
           )}
@@ -312,12 +312,21 @@ export default function Tray() {
                   key={teks}
                   aria-disabled={proses || statusModel !== "siap"}
                   className={`tombol-foto flex w-full cursor-pointer items-center justify-center gap-2 rounded-md px-8 py-3 font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teks2 ${
-                    kamera ? "tombol-kamera" : ""
+                    kamera ? "tombol-kamera" : "tombol-galeri"
                   }`}
                 >
                   <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                    <path d="M4 8h3l1.5-2h7L17 8h3v11H4z" strokeLinejoin="round" />
-                    <circle cx="12" cy="13" r="3.5" />
+                    {kamera ? (
+                      <>
+                        <path d="M4 8h3l1.5-2h7L17 8h3v11H4z" strokeLinejoin="round" />
+                        <circle cx="12" cy="13" r="3.5" />
+                      </>
+                    ) : (
+                      <>
+                        <rect x="4" y="5" width="16" height="14" rx="1.5" />
+                        <path d="M4 16l4.5-4.5 3.5 3.5 3-3 5 5" strokeLinejoin="round" />
+                      </>
+                    )}
                   </svg>
                   {proses ? (
                     "Memproses…"

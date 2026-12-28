@@ -39,26 +39,26 @@ export default function Evaluasi() {
           <table className="w-full text-left text-sm">
             <thead className="kepala-tabel">
               <tr>
-                <th className="px-2 py-3 sm:px-4 font-medium">Kelas</th>
-                <th className="px-2 py-3 sm:px-4 text-center font-medium">Precision</th>
-                <th className="px-2 py-3 sm:px-4 text-center font-medium">Recall</th>
-                <th className="px-2 py-3 sm:px-4 text-center font-medium">mAP50</th>
-                <th className="px-2 py-3 sm:px-4 text-center font-medium">mAP50-95</th>
+                <th className="px-1.5 py-3 sm:px-4 text-xs font-medium sm:text-sm">Kelas</th>
+                <th className="px-1.5 py-3 sm:px-4 text-center text-xs font-medium sm:text-sm">Precision</th>
+                <th className="px-1.5 py-3 sm:px-4 text-center text-xs font-medium sm:text-sm">Recall</th>
+                <th className="px-1.5 py-3 sm:px-4 text-center text-xs font-medium sm:text-sm">mAP50</th>
+                <th className="px-1.5 py-3 sm:px-4 text-center text-xs font-medium whitespace-nowrap sm:text-sm">mAP50-95</th>
               </tr>
             </thead>
             <tbody className="tabular-nums">
               {PER_KELAS.map((k) => (
                 <tr key={k.kelas} style={{ borderTop: "1px solid #E2E8F0" }}>
-                  <td className="px-2 py-3 sm:px-4">
+                  <td className="px-1.5 py-3 sm:px-4">
                     <span className="flex items-center gap-2 font-medium">
                       <span className="rounded-sm" style={{ width: 12, height: 12, background: k.warna }} />
                       {k.kelas}
                     </span>
                   </td>
-                  <td className="px-2 py-3 sm:px-4 text-center">{persen(k.p)}</td>
-                  <td className="px-2 py-3 sm:px-4 text-center">{persen(k.r)}</td>
-                  <td className="px-2 py-3 sm:px-4 text-center">{persen(k.map50)}</td>
-                  <td className="px-2 py-3 sm:px-4 text-center">{persen(k.map5095)}</td>
+                  <td className="px-1.5 py-3 sm:px-4 text-center">{persen(k.p)}</td>
+                  <td className="px-1.5 py-3 sm:px-4 text-center">{persen(k.r)}</td>
+                  <td className="px-1.5 py-3 sm:px-4 text-center">{persen(k.map50)}</td>
+                  <td className="px-1.5 py-3 sm:px-4 text-center">{persen(k.map5095)}</td>
                 </tr>
               ))}
             </tbody>
@@ -108,7 +108,7 @@ export default function Evaluasi() {
       </section>
 
       <section className="mt-8">
-        <h2 className="judul-bagian mb-3 text-lg font-semibold">Contoh di foto tray</h2>
+        <h2 className="judul-bagian mb-3 text-lg font-semibold">Contoh hasil deteksi</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {[
             ["berhasil", "Berhasil", "Telur utuh terbaca normal."],
