@@ -52,6 +52,25 @@ Buka http://localhost:3000. Saat `npm run dev` atau `npm run build`, file wasm O
 
 Deploy ke Vercel: import repo ini, lalu isi **Root Directory** dengan `web`. Pengaturan lain biarkan bawaan.
 
+## Dataset
+
+Gabungan dua dataset publik, split bawaan Roboflow dipertahankan (train sudah berisi salinan augmentasi, jadi tidak di-split ulang).
+
+| Split | Gambar | normal | retak | kotor |
+| --- | --- | --- | --- | --- |
+| train | 7.078 | 10.869 | 10.178 | 9.200 |
+| valid | 455 | 568 | 483 | 438 |
+| test | 314 | 310 | 400 | 322 |
+
+Pemetaan kelas:
+
+- egg-egg v34: `good` jadi normal, `demage` jadi retak, `dirty` jadi kotor.
+- Egg v3: `normaleggs` jadi normal, `crackeggs` jadi retak, `dirtyeggs` jadi kotor. Kelas `CalciumCoatedeggs`, `Discoloredeggs`, dan `SoftshellEgg` dibuang.
+
+Pembersihan: kelas tak terpakai dibuang (481 kotak, 477 gambar tanpa kelas terpakai) dan 12 foto dobel antar dataset dibuang lewat perceptual hash. Statistik lengkap ada di `hasil/reports/data_stats.md`.
+
+Catatan label: kelas `retak` bercampur dengan foto cangkang pecah (`egg6_damaged_*`), jadi di sini `retak` berarti telur rusak (retak atau pecah). Percobaan membuang foto itu ada di `hasil_bersih/`.
+
 ## Sumber dan lisensi
 
 | Komponen | Sumber | Lisensi |
