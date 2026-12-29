@@ -27,5 +27,5 @@ docs/
 # hasil eksperimen bersih: cukup reports dan grafik
 hasil_bersih/export/
 
-# hasil eksperimen bersih: cukup reports dan grafik
-hasil_bersih/export/
+# hasil eksperimen yolov8n: cukup reports
+hasil_yolov8n/export/
