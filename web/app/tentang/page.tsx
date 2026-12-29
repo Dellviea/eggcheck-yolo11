@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Tentang | EggCheck" };
 const LANGKAH = [
   { judul: "Foto tray", isi: "Foto satu tray dari atas, atau pilih foto dari galeri." },
   { judul: "Deteksi", isi: "Telur ditandai otomatis di browser. Foto tidak dikirim ke server." },
-  { judul: "Lihat hasil", isi: "Jumlah telur dan persentase yang layak langsung tampil." },
+  { judul: "Lihat hasil", isi: "Jumlah telur dan persentase yang layak langsung tampil. Posisi telur bermasalah (baris dan kolom) bisa diunduh sebagai data JSON atau CSV." },
 ];
 
 const KELAS = [
@@ -73,6 +73,14 @@ export default function Tentang() {
           </ul>
         </section>
       </div>
+
+      <section className="mt-8">
+        <h2 className="judul-bagian mb-3 text-lg font-semibold">Untuk siapa</h2>
+        <p className="max-w-prose">
+          Distributor telur yang mengecek banyak tray. Hasilnya bisa diunduh sebagai data posisi telur (mana yang bermasalah, mana yang aman),
+          untuk diteruskan ke langkah sortir berikutnya.
+        </p>
+      </section>
 
       <section className="mt-8">
         <h2 className="judul-bagian mb-3 text-lg font-semibold">Seberapa akurat</h2>

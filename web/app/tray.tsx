@@ -15,6 +15,29 @@ const PESAN = {
 
 const NAMA_KELAS: Kelas[] = ["normal", "retak", "kotor"];
 
+// baris dan kolom tiap telur, mulai dari 1 (atas ke bawah, kiri ke kanan)
+function hitungPosisi(kotak: Deteksi[], tinggiTelur: number) {
+  const pusatY = (d: Deteksi) => d.y + d.h / 2;
+  const pusatX = (d: Deteksi) => d.x + d.w / 2;
+  const barisan: Deteksi[][] = [];
+  let rata = 0;
+  for (const d of [...kotak].sort((a, b) => pusatY(a) - pusatY(b))) {
+    const akhir = barisan[barisan.length - 1];
+    if (akhir && Math.abs(pusatY(d) - rata) <= tinggiTelur / 2) {
+      akhir.push(d);
+      rata += (pusatY(d) - rata) / akhir.length;
+    } else {
+      barisan.push([d]);
+      rata = pusatY(d);
+    }
+  }
+  const posisi = new Map<number, { baris: number; kolom: number }>();
+  barisan.forEach((b, i) =>
+    b.sort((p, q) => pusatX(p) - pusatX(q)).forEach((d, j) => posisi.set(d.id, { baris: i + 1, kolom: j + 1 })),
+  );
+  return posisi;
+}
+
 export default function Tray() {
   const model = useRef<Model | null>(null);
   const [statusModel, setStatusModel] = useState<"memuat" | "siap" | "gagal">("memuat");
@@ -77,6 +100,11 @@ export default function Tray() {
   const font = 13 / skala; // selalu sekitar 13 px di layar
   const bermasalah = kotak.filter((d) => d.kelas !== "normal");
   const nomor = (id: number) => bermasalah.findIndex((d) => d.id === id) + 1;
+  const posisi = hitungPosisi(kotak, tengah(kotak.map((d) => d.h)));
+  const teksPosisi = (id: number) => {
+    const p = posisi.get(id);
+    return p ? `Baris ${p.baris}, Kolom ${p.kolom}` : "";
+  };
   const pesan: (keyof typeof PESAN | null)[] = [error, kualitas, kosong ? "kosong" : null];
 
   async function pakaiContoh(nama: string) {
@@ -86,6 +114,51 @@ export default function Tray() {
     } catch {
       setError("proses");
     }
+  }
+
+  // telur diurutkan per baris lalu kolom, koordinat dalam piksel foto asli
+  const dataTelur = () =>
+    kotak
+      .map((d) => ({ d, ...posisi.get(d.id)! }))
+      .sort((a, b) => a.baris - b.baris || a.kolom - b.kolom)
+      .map(({ d, baris, kolom }) => ({
+        baris,
+        kolom,
+        kelas: d.kelas,
+        status: d.kelas === "normal" ? "layak" : "cek",
+        keyakinan: Number(d.conf.toFixed(2)),
+        kotak: { x: Math.round(d.x), y: Math.round(d.y), lebar: Math.round(d.w), tinggi: Math.round(d.h) },
+      }));
+
+  function simpan(isi: string, tipe: string, nama: string) {
+    const url = URL.createObjectURL(new Blob([isi], { type: tipe }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = nama;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function unduhJson() {
+    const isi = {
+      waktu: new Date().toISOString(),
+      total,
+      normal: jumlah("normal"),
+      retak: jumlah("retak"),
+      kotor: jumlah("kotor"),
+      layak_persen: layak,
+      telur: dataTelur(),
+    };
+    simpan(JSON.stringify(isi, null, 2), "application/json", "hasil-eggcheck.json");
+  }
+
+  function unduhCsv() {
+    const baris = dataTelur().map(
+      (t, i) =>
+        [i + 1, t.baris, t.kolom, t.kelas, t.status, t.keyakinan.toFixed(2), t.kotak.x, t.kotak.y, t.kotak.lebar, t.kotak.tinggi].join(","),
+    );
+    const kepala = "no,baris,kolom,kelas,status,keyakinan,x,y,lebar,tinggi";
+    simpan([kepala, ...baris].join("\n") + "\n", "text/csv", "hasil-eggcheck.csv");
   }
 
   // foto beserta kotak dan ringkasan, disimpan sebagai JPG
@@ -280,7 +353,8 @@ export default function Tray() {
                   <button
                     key={d.id}
                     type="button"
-                    aria-label={`Telur ${d.kelas}`}
+                    aria-label={`Telur ${d.kelas}, ${teksPosisi(d.id)}`}
+                    title={`${d.kelas} · ${teksPosisi(d.id)}`}
                     onClick={() => setSorot(sorot === d.id ? null : d.id)}
                     className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full text-xs font-bold"
                     style={{
@@ -297,8 +371,16 @@ export default function Tray() {
                 ))}
               </div>
               <button type="button" onClick={unduh} className="tombol-unduh mt-3 w-full rounded-md py-2.5 font-medium">
-                Unduh hasil
+                Unduh gambar
               </button>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <button type="button" onClick={unduhJson} className="tombol-unduh rounded-md py-2.5 font-medium">
+                  Unduh data (JSON)
+                </button>
+                <button type="button" onClick={unduhCsv} className="tombol-unduh rounded-md py-2.5 font-medium">
+                  Unduh data (CSV)
+                </button>
+              </div>
             </div>
           )}
 
@@ -425,7 +507,7 @@ export default function Tray() {
                         <image href={foto!} width={ukuran.w} height={ukuran.h} />
                       </svg>
                       <span className="font-medium">
-                        {i + 1}. {d.kelas}
+                        {i + 1}. {d.kelas} · {teksPosisi(d.id)}
                       </span>
                       <span className="ml-auto tabular-nums text-teks2">{Math.round(d.conf * 100)}%</span>
                     </button>
