@@ -2,7 +2,7 @@
 
 Cek kualitas satu tray telur cukup dengan satu foto. Deteksi telur normal, retak, dan kotor langsung di browser.
 
-**EggCheck** membantu distributor telur mengecek banyak tray dengan cepat, cukup dari satu foto HP. Setiap telur ditandai otomatis sebagai **normal**, **retak**, atau **kotor**, lengkap dengan jumlah dan persentase telur yang layak jual. Deteksinya memakai YOLO11 dan berjalan langsung di browser, tanpa perlu install aplikasi atau server.
+**EggCheck** membantu distributor telur mengecek banyak tray dengan cepat, cukup dari satu foto HP per tray. Setiap telur ditandai otomatis sebagai **normal**, **retak**, atau **kotor**, lengkap dengan jumlah dan persentase telur yang layak jual. Deteksinya memakai YOLO11 dan berjalan langsung di browser, tanpa perlu install aplikasi atau server.
 
 Demo: https://eggcheck-yolo11.vercel.app
 

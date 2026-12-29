@@ -298,7 +298,7 @@ export default function Tray() {
               <div className="sampul flex h-full flex-col justify-end gap-5 p-5 md:p-8">
                 <div>
                   <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Cek satu tray telur dari satu foto</h2>
-                  <p className="mt-2 max-w-prose">Telur retak dan kotor ditandai langsung di browser. Fotomu tidak dikirim ke mana pun.</p>
+                  <p className="mt-2 max-w-prose">Untuk distributor telur: telur retak dan kotor ditandai langsung di browser, lengkap dengan posisinya di tray dan data yang bisa diunduh. Fotomu tidak dikirim ke mana pun.</p>
                 </div>
                 <div>
                   <p className="mb-2 font-medium">Belum punya foto? Coba salah satu:</p>
