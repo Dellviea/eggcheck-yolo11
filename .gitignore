@@ -17,13 +17,6 @@ out/
 .DS_Store
 Thumbs.db
 
-# lokal, tidak ikut repo
-AGENTS.md
-CLAUDE.md
-docs/
-.claude/
-.claude-flow/
-
 # hasil eksperimen bersih: cukup reports dan grafik
 hasil_bersih/export/
 
