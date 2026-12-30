@@ -109,3 +109,4 @@ Catatan label: kelas `retak` bercampur dengan foto cangkang pecah (`egg6_damaged
 | YOLO11 | [Ultralytics](https://github.com/ultralytics/ultralytics) | AGPL-3.0 |
 | ONNX Runtime Web | [onnxruntime](https://github.com/microsoft/onnxruntime) | MIT |
 | Next.js, React, Tailwind CSS | [Next.js](https://github.com/vercel/next.js), [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) | MIT |
+| Foto contoh di halaman Evaluasi | [Pexels](https://www.pexels.com) | Lisensi Pexels (bebas dipakai) |

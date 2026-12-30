@@ -109,17 +109,24 @@ export default function Evaluasi() {
 
       <section className="mt-8">
         <h2 className="judul-bagian mb-3 text-lg font-semibold">Contoh hasil deteksi</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid items-start gap-4 sm:grid-cols-2">
           {[
-            ["berhasil", "Berhasil", "Telur utuh terbaca normal."],
-            ["retak", "Gagal", "Telur berlubang terbaca kotor, kemungkinan karena lubang yang gelap mirip noda."],
-          ].map(([foto, judul, ket]) => (
-            <figure key={foto} className="papan flex items-center gap-4 p-4">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/contoh/${foto}.jpg`} alt={ket} className="size-28 shrink-0 rounded-lg object-cover" />
-              <figcaption>
+            ["tray-berhasil", "Berhasil", "Satu tray berisi 10 telur, semuanya terbaca normal.", "Katrin Bolovtsova", "https://www.pexels.com/photo/flat-lay-photography-of-eggs-on-wooden-egg-tray-6979341/"],
+            ["tray-gagal", "Gagal", "Telur pecah terbaca kotor karena kuning dan pinggiran cangkang yang terbuka tampak seperti noda. Beberapa telur utuh juga terbaca kotor.", "Raquel Tinoco", "https://www.pexels.com/photo/eggs-on-the-egg-tray-7804963/"],
+          ].map(([foto, judul, ket, nama, tautan]) => (
+            <figure key={foto} className="papan p-4">
+              <a href={`/evaluasi/${foto}.jpg`} target="_blank" rel="noreferrer">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/evaluasi/${foto}.jpg`} alt={ket} className="h-auto w-full rounded-lg object-contain" />
+              </a>
+              <figcaption className="mt-3">
                 <p className="font-semibold">{judul}</p>
                 <p className="text-sm text-teks2">{ket}</p>
+                <p className="mt-1 text-xs text-teks2">
+                  <a href={tautan} target="_blank" rel="noreferrer" className="underline">
+                    Foto: {nama} / Pexels
+                  </a>
+                </p>
               </figcaption>
             </figure>
           ))}
